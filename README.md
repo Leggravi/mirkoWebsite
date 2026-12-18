@@ -1,3 +1,20 @@
+
+# How to: Rundbriefe schreiben
+alle Ereignisse (chronologisch) aufschrieben (nur beim Namen)
+und dann lustig drauf losschreiben: wie kann man einzelne Eriegnisse zusammenfassen? Wie habe ich mich **gefühlt**, was **gelernt**? 
+Ausblick und Emotion (wie geht es mir gerade, damit...)! 
+dann selbst markieren, sortieren, nochmla durchlesen
+
+Ki schicken:
+hanshienmann
+https://grok.com/c/1328b3b1-6205-45e4-996f-b58297ec9da9?rid=f4647b39-e35c-40f7-b5fe-8a05fa2e6f82
+
+(alt)
+hansheinemann
+https://chatgpt.com/g/g-p-68e2ff461384819192f0fa8ca835faf7-brasilien/c/696cf23b-6810-8328-9a87-0cae99aa7d94
+
+
+
 # Holz, Herz & Himmel
 
 Die persönliche Website von Mirko. Sie basiert auf Jekyll und enthält Blogbeiträge, statische Seiten und die dafür verwendeten Layouts und Dateien.

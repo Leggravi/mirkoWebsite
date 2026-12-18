@@ -1,0 +1,13 @@
+name = "weihnachtsessen-api"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "weihnachtsessen"
+# Diese ID bekommst du nach "npx wrangler d1 create weihnachtsessen" und trägst sie hier ein:
+database_id = "a2621871-71c9-4b92-9074-3aea187656f1"
+
+[vars]
+# Nach dem GitHub-Pages-Deploy hier deine Seite eintragen, z. B. "https://deinname.github.io"
+ALLOWED_ORIGIN = "*"

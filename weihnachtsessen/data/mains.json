@@ -1,0 +1,2579 @@
+[
+  {
+    "id": "ente-rotkohl-kloesse",
+    "name": "Ente mit Rotkohl und Klößen",
+    "category": "mittag",
+    "emoji": "🦆",
+    "colors": [
+      "#8c2f39",
+      "#d98c3f"
+    ],
+    "blurb": "Knusprig gebratene Ente mit würzigem Rotkohl und fluffigen Kartoffelklößen – der festliche Klassiker.",
+    "time_min": 210,
+    "difficulty": 3,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Ente, küchenfertig (ca. 2,5 kg)",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Äpfel",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Beifuß oder Majoran",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Geflügelfond",
+        "amount": 500,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Rotkohl",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Rotwein",
+        "amount": 200,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Preiselbeeren",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Nelken",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Lorbeerblätter",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Zucker",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Schmalz oder Öl",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Kartoffelkloßteig (Fertigmischung, halb und halb)",
+        "amount": 2,
+        "unit": "Pck",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Speisestärke",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      }
+    ],
+    "steps": [
+      "Ente waschen, trocken tupfen, innen und außen mit Salz, Pfeffer und Beifuß einreiben. Mit Apfelspalten und einer Zwiebel füllen.",
+      "Ofen auf 180 °C Ober-/Unterhitze vorheizen. Ente mit der Brust nach unten auf einen Rost über der Fettpfanne legen, 250 ml Fond angießen.",
+      "Ca. 2,5 Stunden braten, nach 45 Minuten wenden (Brust nach oben). Haut mehrfach einstechen und mit Bratfond bestreichen. Zuletzt 10 Minuten auf 220 °C knusprig bräunen.",
+      "Rotkohl fein hobeln. Zucker in Schmalz karamellisieren, Zwiebelwürfel, Kohl, Nelken und Lorbeer zugeben, mit Rotwein ablöschen und 60 Minuten zugedeckt schmoren. Mit Preiselbeeren, Salz und Pfeffer abschmecken.",
+      "Klöße nach Packungsanleitung formen und ca. 20 Minuten in siedendem Salzwasser gar ziehen lassen.",
+      "Bratensatz mit restlichem Fond lösen, aufkochen, mit angerührter Stärke binden und abschmecken.",
+      "Ente 10 Minuten ruhen lassen, zerteilen und mit Rotkohl, Klößen und Soße servieren."
+    ]
+  },
+  {
+    "id": "raclette",
+    "name": "Raclette",
+    "category": "mittag",
+    "emoji": "🧀",
+    "colors": [
+      "#b8431f",
+      "#f2b134"
+    ],
+    "blurb": "Geselliges Tischgrill-Vergnügen mit geschmolzenem Käse, Pellkartoffeln und allerlei Pfännchen-Beilagen.",
+    "time_min": 60,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Raclettekäse in Scheiben",
+        "amount": 1200,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Kleine Kartoffeln (festkochend)",
+        "amount": 1500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Gewürzgurken (Glas)",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Silberzwiebeln (Glas)",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Champignons",
+        "amount": 300,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Paprika, bunt",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Cherrytomaten",
+        "amount": 250,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Gekochter Schinken",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Salami",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Baguette",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      },
+      {
+        "item": "Ananas (Dose)",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Mais (Dose)",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Salz, grober Pfeffer, Paprika edelsüß",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Butter",
+        "amount": 50,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      }
+    ],
+    "steps": [
+      "Kartoffeln mit Schale ca. 25 Minuten in Salzwasser garen, abgießen und in einem Tuch warm halten.",
+      "Gemüse waschen und in mundgerechte Stücke schneiden, Champignons in Scheiben, Zwiebeln in Ringe.",
+      "Schinken, Salami, Ananas, Mais, Gurken und Silberzwiebeln in Schälchen anrichten, Schnittlauch hacken.",
+      "Baguette aufschneiden und in einen Korb legen. Raclettegerät vorheizen.",
+      "Pfännchen nach Wunsch mit Gemüse oder Schinken belegen, Käsescheibe darauflegen und ca. 3–5 Minuten schmelzen lassen.",
+      "Käse über die Kartoffeln gleiten lassen, mit Pfeffer und Paprika würzen und genießen."
+    ]
+  },
+  {
+    "id": "rinderrouladen",
+    "name": "Rinderrouladen mit Blaukraut und Knödeln",
+    "category": "mittag",
+    "emoji": "🥩",
+    "colors": [
+      "#6b2737",
+      "#c4793c"
+    ],
+    "blurb": "Zart geschmorte Rouladen mit Speck, Gurke und Senf in kräftiger Soße, dazu Blaukraut und Knödel.",
+    "time_min": 180,
+    "difficulty": 3,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Rinderrouladen (je ca. 150 g)",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Senf, mittelscharf",
+        "amount": 4,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Speckscheiben",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Gewürzgurken",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Möhren",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Sellerie",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Tomatenmark",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Rotwein",
+        "amount": 250,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Rinderfond",
+        "amount": 600,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Öl",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Blaukraut (Rotkohl, Glas oder frisch)",
+        "amount": 1000,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Semmelknödel (Fertigprodukt)",
+        "amount": 2,
+        "unit": "Pck",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Speisestärke",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Küchengarn oder Rouladennadeln",
+        "amount": 1,
+        "unit": "Pck",
+        "aisle": "Sonstiges"
+      }
+    ],
+    "steps": [
+      "Rouladen flach auslegen, mit Salz und Pfeffer würzen und dünn mit Senf bestreichen.",
+      "Mit Speck, Zwiebelstreifen und Gurkenspalten belegen, aufrollen und mit Garn oder Nadeln fixieren.",
+      "In heißem Öl rundum kräftig anbraten, herausnehmen. Würfel von Möhren, Sellerie und Zwiebel anrösten, Tomatenmark kurz mitrösten.",
+      "Mit Rotwein ablöschen, einkochen lassen, Fond angießen, Rouladen einlegen.",
+      "Zugedeckt bei 160 °C im Ofen oder auf kleiner Flamme ca. 2 Stunden schmoren, bis das Fleisch zart ist.",
+      "Blaukraut nach Packung erhitzen bzw. frisch ca. 60 Minuten schmoren, Knödel in Salzwasser ca. 20 Minuten gar ziehen lassen.",
+      "Soße passieren, mit angerührter Stärke binden und abschmecken. Alles zusammen servieren."
+    ]
+  },
+  {
+    "id": "wildgulasch",
+    "name": "Wildgulasch",
+    "category": "mittag",
+    "emoji": "🦌",
+    "colors": [
+      "#4a2c2a",
+      "#b5651d"
+    ],
+    "blurb": "Kräftig geschmortes Wildgulasch mit Preiselbeeren und Rotwein – winterlich, würzig, zum Dahinschmelzen.",
+    "time_min": 170,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Wildgulasch (Reh/Hirsch, vom Metzger vorbestellt)",
+        "amount": 1200,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Möhren",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Tomatenmark",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Rotwein",
+        "amount": 300,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Wildfond oder Rinderfond",
+        "amount": 500,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Wacholderbeeren",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Lorbeerblätter",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Piment",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Thymian",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Paprika edelsüß",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Preiselbeeren",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Saure Sahne oder Crème fraîche",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Öl",
+        "amount": 4,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Mehl",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Spätzle oder Nudeln als Beilage",
+        "amount": 750,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      }
+    ],
+    "steps": [
+      "Hinweis: Wildfleisch früh (ca. 1–2 Wochen vorher) beim Metzger vorbestellen, besonders vor Weihnachten.",
+      "Fleisch trocken tupfen, mit Mehl, Salz und Pfeffer vermengen und portionsweise in heißem Öl kräftig anbraten.",
+      "Zwiebeln und Möhren würfeln, im Bratfett anrösten, Tomatenmark und Paprika kurz mitrösten.",
+      "Mit Rotwein ablöschen, einkochen lassen, Fleisch zurück in den Topf geben.",
+      "Fond, Wacholder, Lorbeer, Piment und Thymian zugeben, zugedeckt bei kleiner Hitze ca. 2 Stunden schmoren (oder 160 °C im Ofen).",
+      "Gewürze entfernen, mit Preiselbeeren, Salz und Pfeffer abschmecken, Crème fraîche einrühren.",
+      "Mit Spätzle, Nudeln oder Klößen servieren."
+    ]
+  },
+  {
+    "id": "laugenstangen",
+    "name": "TK-Laugenstangen mit Aufstrichen",
+    "category": "mittag",
+    "emoji": "🥨",
+    "colors": [
+      "#8a4b14",
+      "#e0a458"
+    ],
+    "blurb": "Knusprig aufgebackene Laugenstangen mit bunten Aufstrichen – unkompliziert und gemütlich.",
+    "time_min": 30,
+    "difficulty": 1,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "TK-Laugenstangen",
+        "amount": 12,
+        "unit": "Stk",
+        "aisle": "Tiefkühl"
+      },
+      {
+        "item": "Frischkäse natur",
+        "amount": 400,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Kräuterquark",
+        "amount": 250,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Radieschen",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Butter",
+        "amount": 125,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Obatzda oder Camembert",
+        "amount": 250,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Paprikapulver edelsüß",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Zwiebel, rot",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Honig-Senf",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Salz und Pfeffer",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Gurke",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      }
+    ],
+    "steps": [
+      "Ofen nach Packungsangabe vorheizen (meist ca. 200 °C Umluft).",
+      "Laugenstangen auf einem Blech ca. 10–15 Minuten goldbraun aufbacken.",
+      "Frischkäse mit gehacktem Schnittlauch, Salz und Pfeffer verrühren.",
+      "Camembert mit Gabel zerdrücken, mit Butter, Zwiebelwürfeln und Paprika zu einem Obatzda vermengen.",
+      "Kräuterquark mit Honig-Senf abschmecken. Radieschen und Gurke in Scheiben schneiden.",
+      "Aufstriche in Schälchen anrichten und die warmen Stangen dazu servieren."
+    ]
+  },
+  {
+    "id": "burger",
+    "name": "Burger",
+    "category": "mittag",
+    "emoji": "🍔",
+    "colors": [
+      "#7a3b1d",
+      "#f0a830"
+    ],
+    "blurb": "Saftige Patties im weichen Brötchen mit Käse, Speck und allen Toppings zum Selberbauen.",
+    "time_min": 45,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Burgerbrötchen",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      },
+      {
+        "item": "Rinderhackfleisch",
+        "amount": 900,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Salz",
+        "amount": 1.5,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Cheddar in Scheiben",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Bacon",
+        "amount": 12,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Eisbergsalat",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Tomaten",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Rote Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Gewürzgurken",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Ketchup",
+        "amount": 100,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Mayonnaise",
+        "amount": 100,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Senf",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Butter",
+        "amount": 30,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Öl",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pommes (TK, als Beilage)",
+        "amount": 1200,
+        "unit": "g",
+        "aisle": "Tiefkühl"
+      }
+    ],
+    "steps": [
+      "Hack mit Salz und Pfeffer locker mischen, 6 Patties à 150 g formen und in der Mitte leicht eindrücken. Kühl stellen.",
+      "Bacon knusprig braten oder im Ofen bei 200 °C ca. 12 Minuten backen.",
+      "Salat zupfen, Tomaten, Zwiebeln und Gurken in Scheiben schneiden. Soße aus Ketchup, Mayo und Senf anrühren.",
+      "Patties in heißer Pfanne mit Öl pro Seite 3–4 Minuten braten, in der letzten Minute Käse auflegen.",
+      "Brötchen halbieren und in Butter anrösten.",
+      "Burger schichten: Soße, Salat, Tomate, Patty mit Käse, Bacon, Zwiebel, Gurke. Mit Pommes servieren."
+    ]
+  },
+  {
+    "id": "spiegeleier",
+    "name": "(Spiegel-)Eier",
+    "category": "mittag",
+    "emoji": "🍳",
+    "colors": [
+      "#c98a1b",
+      "#f7d774"
+    ],
+    "blurb": "Goldgelbe Spiegeleier mit Brot – das schnelle Gericht für alle, die es einfach mögen.",
+    "time_min": 20,
+    "difficulty": 1,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Eier",
+        "amount": 12,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Butter",
+        "amount": 40,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Brot oder Toast",
+        "amount": 12,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Salz",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Cherrytomaten",
+        "amount": 250,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Speck (optional)",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      }
+    ],
+    "steps": [
+      "Butter in einer großen beschichteten Pfanne bei mittlerer Hitze zerlassen.",
+      "Eier vorsichtig aufschlagen und in die Pfanne gleiten lassen.",
+      "Bei niedriger Hitze 3–4 Minuten braten, bis das Eiweiß gestockt ist und das Eigelb noch weich.",
+      "Mit Salz und Pfeffer würzen, Schnittlauch darüberstreuen.",
+      "Brot rösten, Tomaten halbieren und mit Speck kurz mitbraten.",
+      "Eier mit Brot und Beilagen sofort servieren."
+    ]
+  },
+  {
+    "id": "nudelsalat",
+    "name": "Nudelsalat",
+    "category": "mittag",
+    "emoji": "🥗",
+    "colors": [
+      "#b5483a",
+      "#f0b95e"
+    ],
+    "blurb": "Bunter, herzhafter Nudelsalat mit Gemüse und Würfeln – ideal zum Vorbereiten.",
+    "time_min": 40,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Nudeln (Fusilli)",
+        "amount": 500,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Gekochter Schinken oder Fleischwurst",
+        "amount": 250,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Gewürzgurken",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Mais (Dose)",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Erbsen (TK)",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Tiefkühl"
+      },
+      {
+        "item": "Paprika, rot",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Eier, hartgekocht",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Mayonnaise",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Joghurt",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Gurkenwasser",
+        "amount": 5,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Zwiebel",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Salz",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      }
+    ],
+    "steps": [
+      "Nudeln in Salzwasser bissfest kochen, abschrecken und abtropfen lassen.",
+      "Eier hart kochen (10 Minuten), pellen und würfeln. Erbsen kurz überbrühen.",
+      "Schinken, Gurken, Paprika und Zwiebel in feine Würfel schneiden.",
+      "Mayonnaise, Joghurt und Gurkenwasser zu einem Dressing verrühren, mit Salz und Pfeffer würzen.",
+      "Alle Zutaten mit dem Dressing vermengen.",
+      "Mindestens 1 Stunde durchziehen lassen, nochmals abschmecken, mit Schnittlauch bestreuen."
+    ]
+  },
+  {
+    "id": "kartoffelsalat-wuerstchen",
+    "name": "Kartoffelsalat mit Würstchen",
+    "category": "mittag",
+    "emoji": "🌭",
+    "colors": [
+      "#9b5a2a",
+      "#e8c26a"
+    ],
+    "blurb": "Der Weihnachtsabend-Klassiker: lauwarmer Kartoffelsalat mit Brühe und heißen Würstchen.",
+    "time_min": 50,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Kartoffeln (festkochend)",
+        "amount": 1500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Gemüsebrühe, heiß",
+        "amount": 250,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Essig",
+        "amount": 5,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Öl",
+        "amount": 5,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Senf",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Zucker",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Gewürzgurken",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Wiener oder Frankfurter Würstchen",
+        "amount": 12,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      }
+    ],
+    "steps": [
+      "Kartoffeln mit Schale ca. 20–25 Minuten garen, pellen und noch warm in Scheiben schneiden.",
+      "Zwiebeln fein würfeln. Brühe mit Essig, Senf, Zucker, Salz und Pfeffer erhitzen.",
+      "Heiße Marinade über die Kartoffeln gießen, Zwiebeln und gewürfelte Gurken zugeben und vorsichtig mischen.",
+      "Öl unterheben, 30 Minuten durchziehen lassen, bei Bedarf Brühe nachgießen.",
+      "Würstchen in heißem (nicht kochendem) Wasser 8 Minuten ziehen lassen.",
+      "Salat mit Schnittlauch bestreuen und mit Würstchen servieren."
+    ]
+  },
+  {
+    "id": "flammkuchen",
+    "name": "Flammkuchen",
+    "category": "mittag",
+    "emoji": "🔥",
+    "colors": [
+      "#a8451f",
+      "#f2b66d"
+    ],
+    "blurb": "Hauchdünn, knusprig und herzhaft belegt mit Speck, Zwiebeln und Crème fraîche.",
+    "time_min": 40,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Flammkuchenteig (Kühlregal)",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      },
+      {
+        "item": "Crème fraîche",
+        "amount": 400,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Schmand",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Speckwürfel",
+        "amount": 300,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Lauchzwiebeln",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Salz",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Ziegenkäse (vegetarische Variante)",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Honig",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      }
+    ],
+    "steps": [
+      "Ofen auf 250 °C (Umluft 230 °C) vorheizen, Bleche mit Backpapier bereitstellen.",
+      "Crème fraîche und Schmand mit Salz, Pfeffer und Muskat verrühren.",
+      "Zwiebeln in feine Ringe schneiden, Lauchzwiebeln in Ringe.",
+      "Teige ausrollen, auf Bleche legen und dünn mit der Crème bestreichen.",
+      "Mit Zwiebeln und Speck belegen, einen Teil mit Ziegenkäse und Honig als vegetarische Variante.",
+      "8–12 Minuten backen, bis der Rand knusprig ist. Mit Lauchzwiebeln bestreuen und heiß essen."
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "category": "mittag",
+    "emoji": "🍕",
+    "colors": [
+      "#b3361f",
+      "#f4b942"
+    ],
+    "blurb": "Selbstgemachte Pizza vom Blech mit Tomatensoße, Mozzarella und Lieblingsbelag.",
+    "time_min": 90,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Mehl (Type 00 oder 550)",
+        "amount": 900,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Trockenhefe",
+        "amount": 2,
+        "unit": "Pck",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Wasser, lauwarm",
+        "amount": 550,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Olivenöl",
+        "amount": 5,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Zucker",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Passierte Tomaten",
+        "amount": 800,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Oregano",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Mozzarella",
+        "amount": 750,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Salami",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Gekochter Schinken",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Champignons",
+        "amount": 250,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Paprika",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zwiebel",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Basilikum",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      }
+    ],
+    "steps": [
+      "Mehl, Hefe, Salz und Zucker mischen, Wasser und 2 EL Öl zugeben und 10 Minuten zu einem glatten Teig kneten.",
+      "Zugedeckt 60 Minuten an einem warmen Ort gehen lassen, bis sich das Volumen verdoppelt hat.",
+      "Tomaten mit Oregano, Salz und 1 EL Öl verrühren. Belag vorbereiten: Mozzarella zupfen, Gemüse in Scheiben.",
+      "Ofen auf 250 °C vorheizen. Teig in 3 Portionen teilen und auf Blechen ausrollen.",
+      "Mit Soße bestreichen, nach Wunsch belegen und mit Mozzarella bedecken.",
+      "Je Blech 10–12 Minuten backen, mit Basilikum und etwas Öl servieren."
+    ]
+  },
+  {
+    "id": "pommes-schnitzel",
+    "name": "Pommes mit Schnitzel",
+    "category": "mittag",
+    "emoji": "🍟",
+    "colors": [
+      "#a0561d",
+      "#f3c04f"
+    ],
+    "blurb": "Goldbraun panierte Schnitzel mit knusprigen Pommes und Zitrone.",
+    "time_min": 45,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Schweineschnitzel (je ca. 150 g)",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Mehl",
+        "amount": 100,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Eier",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Paniermehl",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Butterschmalz",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Zitronen",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Pommes frites (TK)",
+        "amount": 1500,
+        "unit": "g",
+        "aisle": "Tiefkühl"
+      },
+      {
+        "item": "Ketchup und Mayo",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Gurkensalat oder Beilagensalat",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      }
+    ],
+    "steps": [
+      "Pommes nach Packungsanleitung im Ofen bei 220 °C knusprig backen.",
+      "Schnitzel flach klopfen (ca. 5 mm), mit Salz und Pfeffer würzen.",
+      "Panierstraße: Mehl, verquirlte Eier, Paniermehl. Schnitzel nacheinander darin wenden, Panade leicht andrücken.",
+      "Butterschmalz in einer großen Pfanne erhitzen (ca. 170 °C).",
+      "Schnitzel pro Seite 3–4 Minuten goldbraun backen, auf Küchenpapier abtropfen lassen.",
+      "Mit Zitronenspalten, Pommes und Dips servieren."
+    ]
+  },
+  {
+    "id": "kaesespaetzle",
+    "name": "Käsespätzle",
+    "category": "mittag",
+    "emoji": "🧀",
+    "colors": [
+      "#b8741a",
+      "#f5cc6b"
+    ],
+    "blurb": "Cremig-würzige Käsespätzle mit knusprigen Röstzwiebeln aus dem Ofen.",
+    "time_min": 50,
+    "difficulty": 2,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Mehl",
+        "amount": 750,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Eier",
+        "amount": 8,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Mineralwasser",
+        "amount": 250,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Bergkäse oder Emmentaler, gerieben",
+        "amount": 400,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Butter",
+        "amount": 80,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Röstzwiebeln",
+        "amount": 100,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Grüner Salat als Beilage",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      }
+    ],
+    "steps": [
+      "Mehl, Eier, Wasser, Salz und Muskat zu einem zähen Teig schlagen, 15 Minuten quellen lassen.",
+      "Zwiebeln in Ringe schneiden und in Butter langsam goldbraun braten.",
+      "Teig portionsweise durch Spätzlepresse oder vom Brett in siedendes Salzwasser schaben.",
+      "Aufsteigende Spätzle kurz abschöpfen, abtropfen lassen.",
+      "Lagenweise Spätzle und Käse in eine Auflaufform oder Pfanne schichten, bei 180 °C oder auf dem Herd schmelzen lassen.",
+      "Mit gebräunten Zwiebeln, Röstzwiebeln und Schnittlauch bestreuen, mit Salat servieren."
+    ]
+  },
+  {
+    "id": "kroketten-rotkohl",
+    "name": "Kroketten + Rotkohl (+ Buttergemüse)",
+    "category": "mittag",
+    "emoji": "🥔",
+    "colors": [
+      "#7a2d4a",
+      "#e3a44a"
+    ],
+    "blurb": "Knusprige Kroketten mit würzigem Rotkohl und buttrigem Gemüse – unkomplizierte Festtagsbeilagen als Hauptgericht.",
+    "time_min": 60,
+    "difficulty": 1,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Kroketten (TK)",
+        "amount": 1500,
+        "unit": "g",
+        "aisle": "Tiefkühl"
+      },
+      {
+        "item": "Rotkohl (Glas)",
+        "amount": 1000,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Apfel",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Preiselbeeren",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Möhren",
+        "amount": 500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Brokkoli",
+        "amount": 500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Blumenkohl",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Butter",
+        "amount": 80,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Salz",
+        "amount": 1.5,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Petersilie",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Bratensoße (vegetarisch, Fertigprodukt)",
+        "amount": 500,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      }
+    ],
+    "steps": [
+      "Ofen auf 200 °C vorheizen, Kroketten nach Packung ca. 20–25 Minuten backen.",
+      "Rotkohl mit geriebenem Apfel und Preiselbeeren in einem Topf 15 Minuten erwärmen, abschmecken.",
+      "Möhren in Scheiben, Brokkoli und Blumenkohl in Röschen teilen.",
+      "Gemüse in Salzwasser 6–8 Minuten bissfest garen, abgießen.",
+      "Butter in einem Topf schmelzen, Gemüse darin schwenken, mit Salz, Muskat und Petersilie würzen.",
+      "Soße erwärmen, alles zusammen anrichten."
+    ]
+  },
+  {
+    "id": "schweinebraten",
+    "name": "Schweinebraten, Sauerkraut, Knödel",
+    "category": "mittag",
+    "emoji": "🍖",
+    "colors": [
+      "#6e3b1f",
+      "#d89a45"
+    ],
+    "blurb": "Krustenbraten mit Biersoße, herzhaftem Sauerkraut und Semmelknödeln.",
+    "time_min": 180,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Schweinebraten mit Schwarte (Schulter)",
+        "amount": 1800,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Möhren",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Knoblauch",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Kümmel",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Paprika edelsüß",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Dunkles Bier",
+        "amount": 500,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Fleischbrühe",
+        "amount": 300,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Sauerkraut",
+        "amount": 1000,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Schmalz",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Lorbeerblätter",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Wacholderbeeren",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Semmelknödel (Fertigprodukt)",
+        "amount": 2,
+        "unit": "Pck",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Speisestärke",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      }
+    ],
+    "steps": [
+      "Schwarte rautenförmig einschneiden. Braten mit Salz, Pfeffer, Paprika, Kümmel und Knoblauch einreiben.",
+      "Ofen auf 180 °C Ober-/Unterhitze vorheizen. Braten mit Schwarte nach oben auf Gemüsewürfel in den Bräter setzen, Brühe angießen.",
+      "Ca. 2 Stunden braten, immer wieder mit Bier begießen. Kerntemperatur 80 °C.",
+      "Letzte 15 Minuten auf 220 °C stellen, damit die Kruste knusprig wird.",
+      "Sauerkraut in Schmalz mit Lorbeer und Wacholder ca. 40 Minuten schmoren. Knödel nach Packung ca. 20 Minuten garen.",
+      "Braten 10 Minuten ruhen lassen. Soße passieren, mit Stärke binden und abschmecken. Aufschneiden und servieren."
+    ]
+  },
+  {
+    "id": "bratwuerste-kartoffelbrei",
+    "name": "Bratwürste & Kartoffelbrei",
+    "category": "mittag",
+    "emoji": "🌭",
+    "colors": [
+      "#8b4a22",
+      "#e7b96a"
+    ],
+    "blurb": "Knusprige Bratwürste auf cremigem Kartoffelbrei mit Röstzwiebelsoße.",
+    "time_min": 45,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Bratwürste",
+        "amount": 12,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Kartoffeln (mehligkochend)",
+        "amount": 1800,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Milch",
+        "amount": 300,
+        "unit": "ml",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Butter",
+        "amount": 100,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Rinderfond",
+        "amount": 500,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Speisestärke",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Senf",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Öl",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Erbsen (TK)",
+        "amount": 300,
+        "unit": "g",
+        "aisle": "Tiefkühl"
+      }
+    ],
+    "steps": [
+      "Kartoffeln schälen, vierteln und in Salzwasser ca. 20 Minuten weich kochen.",
+      "Würste in Öl bei mittlerer Hitze 12–15 Minuten rundum goldbraun braten, herausnehmen.",
+      "Zwiebelringe im Bratfett goldbraun rösten, mit Fond ablöschen, 10 Minuten köcheln und mit Stärke binden.",
+      "Kartoffeln abgießen, ausdämpfen lassen, stampfen. Heiße Milch und Butter einrühren, mit Salz und Muskat abschmecken.",
+      "Erbsen in Salzwasser 3 Minuten garen.",
+      "Brei mit Würsten, Soße, Erbsen und Senf anrichten."
+    ]
+  },
+  {
+    "id": "lasagne",
+    "name": "Lasagne",
+    "category": "mittag",
+    "emoji": "🍝",
+    "colors": [
+      "#a3301f",
+      "#e8a64c"
+    ],
+    "blurb": "Klassische Lasagne mit Hackfleischsoße und goldbrauner Béchamel-Käsekruste.",
+    "time_min": 100,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Lasagneblätter",
+        "amount": 375,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Rinderhackfleisch",
+        "amount": 750,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Knoblauch",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Möhre",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Gehackte Tomaten (Dose)",
+        "amount": 800,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Tomatenmark",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Rotwein",
+        "amount": 150,
+        "unit": "ml",
+        "aisle": "Getränke"
+      },
+      {
+        "item": "Oregano und Basilikum",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Olivenöl",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Butter",
+        "amount": 70,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Mehl",
+        "amount": 70,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Milch",
+        "amount": 1000,
+        "unit": "ml",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Geriebener Mozzarella oder Gouda",
+        "amount": 300,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Parmesan",
+        "amount": 60,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Salz und Pfeffer",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      }
+    ],
+    "steps": [
+      "Zwiebeln, Knoblauch und Möhre fein würfeln, in Öl anschwitzen. Hack zugeben und krümelig braten.",
+      "Tomatenmark kurz mitrösten, mit Wein ablöschen, Tomaten und Kräuter zugeben, 25 Minuten köcheln, würzen.",
+      "Für die Béchamel Butter schmelzen, Mehl einrühren, Milch nach und nach einrühren und 5 Minuten köcheln. Mit Salz, Pfeffer und Muskat würzen.",
+      "Ofen auf 180 °C Umluft vorheizen, große Form einfetten.",
+      "Schichten: Soße, Nudelblätter, Béchamel, so wiederholen. Oben mit Béchamel und Käse enden.",
+      "Ca. 40 Minuten backen, 10 Minuten ruhen lassen und schneiden."
+    ]
+  },
+  {
+    "id": "cordon-bleu",
+    "name": "Cordon Bleu mit Gemüse",
+    "category": "mittag",
+    "emoji": "🍽️",
+    "colors": [
+      "#b3492b",
+      "#e9b56c"
+    ],
+    "blurb": "Knusprig paniertes Schnitzel gefüllt mit Schinken und Käse, dazu buttriges Gemüse.",
+    "time_min": 60,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Schweineschnitzel, dick geschnitten",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Gekochter Schinken",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Emmentaler oder Gouda in Scheiben",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Mehl",
+        "amount": 100,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Eier",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Paniermehl",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Salz",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Butterschmalz",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Möhren",
+        "amount": 500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Brokkoli",
+        "amount": 500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Buttergemüse: Butter",
+        "amount": 50,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Petersilie",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zitrone",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zahnstocher",
+        "amount": 1,
+        "unit": "Pck",
+        "aisle": "Sonstiges"
+      }
+    ],
+    "steps": [
+      "Schnitzel seitlich eine Tasche einschneiden, leicht klopfen, innen und außen würzen.",
+      "Jede Tasche mit Schinken und Käse füllen, mit Zahnstochern verschließen.",
+      "Panieren in Mehl, Ei und Paniermehl, Panade andrücken.",
+      "Butterschmalz in großer Pfanne erhitzen (ca. 160 °C), Cordon Bleu pro Seite 4–5 Minuten goldbraun backen. Bei Bedarf 10 Minuten bei 160 °C im Ofen nachgaren.",
+      "Möhren in Scheiben, Brokkoli in Röschen in Salzwasser bissfest garen, in Butter schwenken.",
+      "Zahnstocher entfernen, mit Zitrone, Gemüse und Petersilie servieren."
+    ]
+  },
+  {
+    "id": "carbonara",
+    "name": "Spaghetti Carbonara",
+    "category": "mittag",
+    "emoji": "🍝",
+    "colors": [
+      "#c78a2b",
+      "#f4d28a"
+    ],
+    "blurb": "Cremig ohne Sahne: Spaghetti mit Guanciale, Ei und Pecorino.",
+    "time_min": 30,
+    "difficulty": 2,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Spaghetti",
+        "amount": 700,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Guanciale oder Pancetta",
+        "amount": 300,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Eier",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Eigelb",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Pecorino Romano oder Parmesan, gerieben",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Schwarzer Pfeffer, frisch gemahlen",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz für das Nudelwasser",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Olivenöl",
+        "amount": 1,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      }
+    ],
+    "steps": [
+      "Großen Topf Salzwasser aufkochen, Spaghetti al dente kochen, 1 Tasse Nudelwasser aufheben.",
+      "Guanciale in Streifen schneiden und ohne Fett in der Pfanne bei mittlerer Hitze knusprig auslassen. Pfanne vom Herd nehmen.",
+      "Eier, Eigelb, Käse und reichlich Pfeffer in einer Schüssel zu einer dicken Creme verrühren.",
+      "Spaghetti abgießen und sofort in die Pfanne zum Speck geben, durchschwenken.",
+      "Pfanne beiseitestellen, Eiercreme unterheben, mit Nudelwasser zu einer cremigen Soße verrühren (nicht mehr erhitzen).",
+      "Sofort mit zusätzlichem Käse und Pfeffer servieren."
+    ]
+  },
+  {
+    "id": "kuerbissuppe",
+    "name": "Kürbissuppe",
+    "category": "suppen",
+    "emoji": "🎃",
+    "colors": [
+      "#c85a1a",
+      "#f6b04a"
+    ],
+    "blurb": "Samtige Hokkaido-Suppe mit Ingwer und Kokosmilch, getoppt mit Kernen.",
+    "time_min": 40,
+    "difficulty": 1,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Hokkaido-Kürbis",
+        "amount": 1500,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Knoblauch",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Ingwer",
+        "amount": 20,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Kartoffel",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Gemüsebrühe",
+        "amount": 1200,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Kokosmilch",
+        "amount": 400,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Olivenöl",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Currypulver",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 1.5,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Kürbiskerne",
+        "amount": 50,
+        "unit": "g",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Kürbiskernöl",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Baguette",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      }
+    ],
+    "steps": [
+      "Kürbis entkernen (Hokkaido-Schale kann bleiben) und würfeln, Kartoffel schälen und würfeln.",
+      "Zwiebeln, Knoblauch und Ingwer fein hacken und in Öl glasig dünsten, Curry kurz mitrösten.",
+      "Kürbis und Kartoffel zugeben, kurz anbraten, mit Brühe auffüllen.",
+      "20 Minuten weich köcheln.",
+      "Kokosmilch zugeben, fein pürieren, mit Salz, Pfeffer und Muskat abschmecken.",
+      "Kürbiskerne rösten, Suppe mit Kernen und Kürbiskernöl servieren, dazu Baguette."
+    ]
+  },
+  {
+    "id": "kartoffelsuppe",
+    "name": "Kartoffelsuppe mit Würstchen",
+    "category": "suppen",
+    "emoji": "🍲",
+    "colors": [
+      "#a5752f",
+      "#e8c876"
+    ],
+    "blurb": "Herzhafte, sämige Kartoffelsuppe mit Wurzelgemüse und Wiener Würstchen.",
+    "time_min": 50,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Kartoffeln (mehligkochend)",
+        "amount": 1200,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Möhren",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Sellerie",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Lauch",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Butter",
+        "amount": 40,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Gemüsebrühe",
+        "amount": 1500,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Majoran",
+        "amount": 2,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Lorbeerblatt",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 1.5,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Sahne",
+        "amount": 100,
+        "unit": "ml",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Wiener Würstchen",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Petersilie",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Brötchen",
+        "amount": 6,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      }
+    ],
+    "steps": [
+      "Kartoffeln, Möhren und Sellerie schälen und würfeln, Lauch in Ringe, Zwiebeln fein würfeln.",
+      "Zwiebeln und Lauch in Butter andünsten.",
+      "Restliches Gemüse zugeben, mit Brühe auffüllen, Lorbeer und Majoran zugeben.",
+      "25 Minuten köcheln, bis alles weich ist. Lorbeer entfernen und etwa ein Drittel der Suppe pürieren.",
+      "Sahne einrühren, mit Salz und Pfeffer abschmecken.",
+      "Würstchen in Scheiben schneiden, in der Suppe erhitzen. Mit Petersilie und Brötchen servieren."
+    ]
+  },
+  {
+    "id": "tomate-mozzarella",
+    "name": "Tomate Mozzarella",
+    "category": "suppen",
+    "emoji": "🍅",
+    "colors": [
+      "#b02a2a",
+      "#f0a35c"
+    ],
+    "blurb": "Cremige Tomatensuppe mit Mozzarella und Basilikum – dazu geröstetes Ciabatta.",
+    "time_min": 35,
+    "difficulty": 1,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Tomaten, passiert oder stückig (Dose)",
+        "amount": 1600,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Knoblauch",
+        "amount": 3,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Olivenöl",
+        "amount": 3,
+        "unit": "EL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Gemüsebrühe",
+        "amount": 600,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Tomatenmark",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Zucker",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Trockenwaren"
+      },
+      {
+        "item": "Salz",
+        "amount": 1.5,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Sahne",
+        "amount": 100,
+        "unit": "ml",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Mozzarella",
+        "amount": 375,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Basilikum",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Ciabatta",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      }
+    ],
+    "steps": [
+      "Zwiebeln und Knoblauch würfeln, in Olivenöl glasig dünsten, Tomatenmark kurz mitrösten.",
+      "Tomaten und Brühe zugeben, 20 Minuten köcheln lassen.",
+      "Fein pürieren, mit Salz, Pfeffer und Zucker abschmecken, Sahne einrühren.",
+      "Ciabatta in Scheiben schneiden und im Ofen oder in der Pfanne mit Olivenöl rösten.",
+      "Mozzarella würfeln oder zupfen, in Teller geben.",
+      "Heiße Suppe darübergießen, mit Basilikum garnieren und mit Ciabatta servieren."
+    ]
+  },
+  {
+    "id": "blaetterteigschnecken",
+    "name": "Blätterteigschnecken",
+    "category": "suppen",
+    "emoji": "🥐",
+    "colors": [
+      "#a8651f",
+      "#f0c57a"
+    ],
+    "blurb": "Herzhafte Blätterteigschnecken mit Schinken-Käse- und Spinat-Feta-Füllung.",
+    "time_min": 45,
+    "difficulty": 1,
+    "vegetarian": false,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Blätterteig (Kühlregal)",
+        "amount": 4,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      },
+      {
+        "item": "Kochschinken",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Fleisch & Fisch"
+      },
+      {
+        "item": "Geriebener Gouda oder Emmentaler",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Frischkäse",
+        "amount": 200,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Blattspinat (TK, aufgetaut)",
+        "amount": 300,
+        "unit": "g",
+        "aisle": "Tiefkühl"
+      },
+      {
+        "item": "Feta",
+        "amount": 150,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Knoblauch",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Eigelb",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Salz und Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Muskat",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Sesam",
+        "amount": 2,
+        "unit": "EL",
+        "aisle": "Trockenwaren"
+      }
+    ],
+    "steps": [
+      "Ofen auf 200 °C Umluft vorheizen, Bleche mit Backpapier auslegen.",
+      "Zwei Teige mit Frischkäse bestreichen, mit Schinken und Gouda belegen.",
+      "Spinat gut ausdrücken, mit Feta, Knoblauch, Salz, Pfeffer und Muskat mischen, auf die anderen zwei Teige streichen.",
+      "Teige von der langen Seite eng aufrollen und 1,5 cm dicke Scheiben schneiden.",
+      "Schnecken auf das Blech legen, mit Eigelb bestreichen, mit Sesam bestreuen.",
+      "15–20 Minuten goldbraun backen und warm servieren."
+    ]
+  },
+  {
+    "id": "maissuppe",
+    "name": "Maissuppe",
+    "category": "suppen",
+    "emoji": "🌽",
+    "colors": [
+      "#d9a21b",
+      "#f7da6b"
+    ],
+    "blurb": "Sämige gelbe Maissuppe mit Paprika und einem Hauch Schärfe.",
+    "time_min": 30,
+    "difficulty": 1,
+    "vegetarian": true,
+    "image_url": null,
+    "image_credit": null,
+    "ingredients": [
+      {
+        "item": "Mais (Dose)",
+        "amount": 800,
+        "unit": "g",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Zwiebeln",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Knoblauch",
+        "amount": 2,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Kartoffel",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Butter",
+        "amount": 40,
+        "unit": "g",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Gemüsebrühe",
+        "amount": 900,
+        "unit": "ml",
+        "aisle": "Sonstiges"
+      },
+      {
+        "item": "Sahne",
+        "amount": 200,
+        "unit": "ml",
+        "aisle": "Milch & Eier"
+      },
+      {
+        "item": "Paprikapulver edelsüß",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Chiliflocken",
+        "amount": 1,
+        "unit": "Prise",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Salz",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Pfeffer",
+        "amount": 1,
+        "unit": "TL",
+        "aisle": "Gewürze & Öle"
+      },
+      {
+        "item": "Schnittlauch",
+        "amount": 1,
+        "unit": "Bund",
+        "aisle": "Obst & Gemüse"
+      },
+      {
+        "item": "Baguette",
+        "amount": 1,
+        "unit": "Stk",
+        "aisle": "Backwaren"
+      }
+    ],
+    "steps": [
+      "Zwiebeln, Knoblauch und Kartoffel fein würfeln, in Butter glasig dünsten.",
+      "Paprika kurz mitrösten, Mais (bis auf 3 EL zum Garnieren) und Brühe zugeben.",
+      "15 Minuten köcheln lassen, bis die Kartoffel weich ist.",
+      "Fein pürieren, Sahne einrühren und kurz erhitzen.",
+      "Mit Salz, Pfeffer und Chili abschmecken.",
+      "Mit restlichem Mais und Schnittlauch garnieren, mit Baguette servieren."
+    ]
+  }
+]

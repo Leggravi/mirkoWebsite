@@ -1,0 +1,1723 @@
+[
+ {
+  "id": "obstsalat",
+  "name": "Obstsalat",
+  "category": "nachtisch",
+  "emoji": "🍓",
+  "colors": [
+   "#e8505b",
+   "#f7a440"
+  ],
+  "blurb": "Bunter Winterobstsalat mit Orangensaft und einem Hauch Vanille – frisch und leicht nach dem Festessen.",
+  "time_min": 25,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Äpfel",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Birnen",
+    "amount": 2,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Orangen",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Mandarinen",
+    "amount": 4,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Weintrauben",
+    "amount": 250,
+    "unit": "g",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Granatapfel",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Zitronensaft",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Honig",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Sonstiges"
+   },
+   {
+    "item": "Vanillezucker",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Orangen auspressen und mit Zitronensaft, Honig und Vanillezucker verrühren.",
+   "Äpfel und Birnen waschen, entkernen und in mundgerechte Stücke schneiden.",
+   "Mandarinen schälen und in Segmente teilen, Trauben halbieren.",
+   "Alles Obst mit der Marinade vermengen.",
+   "Granatapfelkerne herauslösen und darüberstreuen.",
+   "Mindestens 20 Minuten durchziehen lassen und gekühlt servieren."
+  ]
+ },
+ {
+  "id": "creme-brulee",
+  "name": "Crème brûlée",
+  "category": "nachtisch",
+  "emoji": "🍮",
+  "colors": [
+   "#f2c14e",
+   "#b5651d"
+  ],
+  "blurb": "Samtige Vanillecreme unter einer knackigen Karamellkruste.",
+  "time_min": 90,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Sahne",
+    "amount": 600,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Eigelb",
+    "amount": 6,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 90,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Vanilleschote",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Rohrzucker zum Karamellisieren",
+    "amount": 6,
+    "unit": "EL",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Backofen auf 150 °C Ober-/Unterhitze vorheizen.",
+   "Sahne mit aufgeschlitzter Vanilleschote und Mark kurz aufkochen und 10 Minuten ziehen lassen.",
+   "Eigelb mit Zucker cremig rühren, die Sahne ohne Schote unter Rühren einlaufen lassen.",
+   "Masse in sechs flache Förmchen füllen und im Wasserbad 35–40 Minuten stocken lassen.",
+   "Abkühlen lassen und mindestens 3 Stunden kalt stellen.",
+   "Vor dem Servieren mit Rohrzucker bestreuen und mit dem Brenner karamellisieren."
+  ]
+ },
+ {
+  "id": "zimtparfait",
+  "name": "Zimtparfait",
+  "category": "nachtisch",
+  "emoji": "❄️",
+  "colors": [
+   "#c68642",
+   "#f3e0c3"
+  ],
+  "blurb": "Cremiges, eisgekühltes Parfait mit warmem Zimtaroma – ganz ohne Eismaschine.",
+  "time_min": 30,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Eigelb",
+    "amount": 5,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 100,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zimt",
+    "amount": 2,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Sahne",
+    "amount": 400,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Vanillezucker",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Preiselbeeren aus dem Glas",
+    "amount": 6,
+    "unit": "EL",
+    "aisle": "Sonstiges"
+   }
+  ],
+  "steps": [
+   "Eigelb mit Zucker, Vanillezucker und Zimt über dem heißen Wasserbad dickschaumig aufschlagen.",
+   "Schüssel in Eiswasser stellen und die Masse kalt rühren.",
+   "Sahne steif schlagen und vorsichtig unterheben.",
+   "Eine Kastenform mit Frischhaltefolie auslegen und die Masse einfüllen.",
+   "Mindestens 6 Stunden im Gefrierfach durchfrieren lassen.",
+   "Stürzen, in Scheiben schneiden und mit Preiselbeeren servieren."
+  ]
+ },
+ {
+  "id": "mohr-im-hemd",
+  "name": "Mohr im Hemd / Schokokuchen",
+  "category": "nachtisch",
+  "emoji": "🍫",
+  "colors": [
+   "#5b3a29",
+   "#c68642"
+  ],
+  "blurb": "Warmes Schokoküchlein mit weichem Kern und luftiger Sahnehaube.",
+  "time_min": 40,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Zartbitterschokolade",
+    "amount": 200,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Eier",
+    "amount": 6,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 120,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "gemahlene Mandeln",
+    "amount": 100,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Mehl",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Sahne",
+    "amount": 250,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Butter und Zucker für die Förmchen",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Sonstiges"
+   }
+  ],
+  "steps": [
+   "Förmchen ausbuttern und mit Zucker ausstreuen, Ofen auf 180 °C vorheizen.",
+   "Schokolade und Butter im Wasserbad schmelzen und leicht abkühlen lassen.",
+   "Eigelb mit der Hälfte des Zuckers schaumig schlagen, Schokomasse, Mandeln und Mehl unterrühren.",
+   "Eiweiß mit dem restlichen Zucker steif schlagen und vorsichtig unterheben.",
+   "Teig in die Förmchen füllen und 20–25 Minuten backen.",
+   "Stürzen und mit geschlagener Sahne servieren."
+  ]
+ },
+ {
+  "id": "pudding",
+  "name": "Pudding",
+  "category": "nachtisch",
+  "emoji": "🥛",
+  "colors": [
+   "#f4d35e",
+   "#ee964b"
+  ],
+  "blurb": "Klassischer Vanillepudding wie früher, warm oder kalt ein Genuss.",
+  "time_min": 20,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Milch",
+    "amount": 1000,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Vanillepuddingpulver",
+    "amount": 3,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zucker",
+    "amount": 90,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Schokoraspeln",
+    "amount": 30,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Etwa 6 EL kalte Milch mit Puddingpulver und Zucker glattrühren.",
+   "Restliche Milch zum Kochen bringen.",
+   "Angerührtes Pulver unter Rühren einrühren und kurz aufkochen lassen.",
+   "In Schälchen füllen und mit Frischhaltefolie abdecken, damit keine Haut entsteht.",
+   "Warm oder gekühlt mit Schokoraspeln servieren."
+  ]
+ },
+ {
+  "id": "sterneneis",
+  "name": "Sterneneis",
+  "category": "nachtisch",
+  "emoji": "⭐",
+  "colors": [
+   "#8ecae6",
+   "#ffd166"
+  ],
+  "blurb": "Selbstgemachte Eissterne aus Vanille- und Beerenmasse – ein hübscher Hingucker.",
+  "time_min": 45,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Sahne",
+    "amount": 400,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Milch",
+    "amount": 200,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Eigelb",
+    "amount": 5,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 100,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Vanilleschote",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Himbeeren, TK",
+    "amount": 200,
+    "unit": "g",
+    "aisle": "Tiefkühl"
+   },
+   {
+    "item": "Puderzucker",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Milch und Sahne mit Vanilleschote erhitzen.",
+   "Eigelb mit Zucker schaumig rühren, heiße Milch einrühren und unter Rühren bis zur Rose abziehen.",
+   "Masse abkühlen lassen, Schote entfernen und in Sternformen füllen.",
+   "Himbeeren mit Puderzucker pürieren und in die Masse einmarmorieren.",
+   "Mindestens 5 Stunden gefrieren lassen.",
+   "Eissterne aus den Formen lösen und sofort servieren."
+  ]
+ },
+ {
+  "id": "bratapfel",
+  "name": "Bratäpfel mit Vanillesoße",
+  "category": "nachtisch",
+  "emoji": "🍎",
+  "colors": [
+   "#c0392b",
+   "#f5b041"
+  ],
+  "blurb": "Duftende Bratäpfel mit Marzipan-Nuss-Füllung und warmer Vanillesoße.",
+  "time_min": 55,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Äpfel (Boskop)",
+    "amount": 6,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Marzipan",
+    "amount": 100,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Walnüsse",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Rosinen",
+    "amount": 50,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 40,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zimt",
+    "amount": 1,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Milch",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Vanillepuddingpulver",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zucker",
+    "amount": 40,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Ofen auf 190 °C vorheizen, Äpfel waschen und Kerngehäuse ausstechen.",
+   "Marzipan, gehackte Walnüsse, Rosinen, Zimt und die Hälfte der Butter verkneten.",
+   "Äpfel in eine Form setzen und mit der Masse füllen, Rest-Butter in Flöckchen darauf verteilen.",
+   "Etwa 30–35 Minuten backen, bis die Äpfel weich sind.",
+   "Aus Milch, Puddingpulver und Zucker eine Vanillesoße kochen.",
+   "Äpfel mit der warmen Soße servieren."
+  ]
+ },
+ {
+  "id": "plaetzchen",
+  "name": "Plätzchen",
+  "category": "nachtisch",
+  "emoji": "🍪",
+  "colors": [
+   "#d4a017",
+   "#8b4513"
+  ],
+  "blurb": "Mürbe Butterplätzchen zum Ausstechen und Verzieren – echte Weihnachtsbäckerei.",
+  "time_min": 75,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Mehl",
+    "amount": 400,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 250,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 120,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Eier",
+    "amount": 2,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Vanillezucker",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Prise Salz",
+    "amount": 1,
+    "unit": "Prise",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Puderzucker",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zitronensaft",
+    "amount": 3,
+    "unit": "EL",
+    "aisle": "Obst & Gemüse"
+   }
+  ],
+  "steps": [
+   "Mehl, Butter in Stücken, Zucker, Ei, Vanillezucker und Salz rasch zu einem Teig verkneten.",
+   "Teig in Folie 1 Stunde kalt stellen.",
+   "Ofen auf 180 °C vorheizen, Teig ausrollen und Plätzchen ausstechen.",
+   "Auf Blechen mit Backpapier 8–10 Minuten goldgelb backen.",
+   "Puderzucker mit Zitronensaft zum Guss verrühren.",
+   "Abgekühlte Plätzchen verzieren und trocknen lassen."
+  ]
+ },
+ {
+  "id": "goetterspeise",
+  "name": "Götterspeise",
+  "category": "nachtisch",
+  "emoji": "🍒",
+  "colors": [
+   "#d62839",
+   "#ff8fa3"
+  ],
+  "blurb": "Fruchtig-spritzige Wackelspeise mit Vanillesoße – ein Kindheitsklassiker.",
+  "time_min": 30,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Götterspeise-Pulver (Kirsch oder Waldmeister)",
+    "amount": 3,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zucker",
+    "amount": 100,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Wasser",
+    "amount": 750,
+    "unit": "ml",
+    "aisle": "Getränke"
+   },
+   {
+    "item": "Milch",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Vanillepuddingpulver",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Sahne",
+    "amount": 200,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   }
+  ],
+  "steps": [
+   "Götterspeise-Pulver mit Zucker und Wasser nach Packungsanleitung aufkochen.",
+   "In eine Schüssel oder Gläser gießen und im Kühlschrank mindestens 3 Stunden fest werden lassen.",
+   "Aus Milch, Puddingpulver und etwas Zucker eine Vanillesoße kochen und kalt stellen.",
+   "Sahne steif schlagen.",
+   "Götterspeise mit Soße und Sahnehaube anrichten."
+  ]
+ },
+ {
+  "id": "vanilleeis-himbeeren",
+  "name": "Vanilleeis + heiße Himbeeren",
+  "category": "nachtisch",
+  "emoji": "🍨",
+  "colors": [
+   "#e63946",
+   "#fdf0d5"
+  ],
+  "blurb": "Kaltes Vanilleeis trifft auf heiße Himbeeren – der Klassiker der Gegensätze.",
+  "time_min": 15,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Vanilleeis",
+    "amount": 1200,
+    "unit": "ml",
+    "aisle": "Tiefkühl"
+   },
+   {
+    "item": "Himbeeren, TK",
+    "amount": 500,
+    "unit": "g",
+    "aisle": "Tiefkühl"
+   },
+   {
+    "item": "Zucker",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zitronensaft",
+    "amount": 1,
+    "unit": "EL",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Minze",
+    "amount": 1,
+    "unit": "Bund",
+    "aisle": "Obst & Gemüse"
+   }
+  ],
+  "steps": [
+   "Gefrorene Himbeeren mit Zucker in einen Topf geben.",
+   "Bei mittlerer Hitze 5–7 Minuten erwärmen, bis sie zerfallen und sirupartig sind.",
+   "Mit Zitronensaft abschmecken.",
+   "Eis in Schalen portionieren.",
+   "Heiße Himbeeren darübergeben und mit Minze garnieren."
+  ]
+ },
+ {
+  "id": "lebkuchen-tiramisu",
+  "name": "Lebkuchen-Tiramisu",
+  "category": "nachtisch",
+  "emoji": "🎄",
+  "colors": [
+   "#7b2d26",
+   "#e0a96d"
+  ],
+  "blurb": "Weihnachtliches Tiramisu mit Lebkuchen, Mascarpone und Orangenaroma.",
+  "time_min": 35,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Lebkuchen",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Backwaren"
+   },
+   {
+    "item": "Mascarpone",
+    "amount": 500,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Sahne",
+    "amount": 250,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Eigelb",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 80,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Orangensaft",
+    "amount": 200,
+    "unit": "ml",
+    "aisle": "Getränke"
+   },
+   {
+    "item": "Kakao",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zimt",
+    "amount": 1,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   }
+  ],
+  "steps": [
+   "Eigelb mit Zucker cremig aufschlagen und Mascarpone unterrühren.",
+   "Sahne steif schlagen und unterheben.",
+   "Lebkuchen kurz in Orangensaft mit Zimt tränken.",
+   "Eine Schicht Lebkuchen in eine Form legen, mit Creme bedecken, Schichten wiederholen.",
+   "Mit Kakao bestäuben.",
+   "Mindestens 4 Stunden, besser über Nacht, kalt stellen."
+  ]
+ },
+ {
+  "id": "schokofondue",
+  "name": "Schokofondue",
+  "category": "nachtisch",
+  "emoji": "🍢",
+  "colors": [
+   "#4a2c2a",
+   "#d98e04"
+  ],
+  "blurb": "Geschmolzene Schokolade zum Dippen mit Obst, Marshmallows und Gebäck.",
+  "time_min": 30,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Vollmilchschokolade",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zartbitterschokolade",
+    "amount": 200,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Sahne",
+    "amount": 250,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Erdbeeren",
+    "amount": 400,
+    "unit": "g",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Bananen",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Mandarinen",
+    "amount": 4,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Marshmallows",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butterkekse",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Backwaren"
+   }
+  ],
+  "steps": [
+   "Obst waschen, schneiden und mit Marshmallows und Keksen auf Platten anrichten.",
+   "Sahne im Fonduetopf erwärmen, nicht kochen.",
+   "Gehackte Schokolade zugeben und unter Rühren schmelzen.",
+   "Topf auf das Rechaud stellen.",
+   "Mit Spießen oder Gabeln dippen."
+  ]
+ },
+ {
+  "id": "mousse-chocolat",
+  "name": "Mousse au Chocolat (weiß, selbstgemacht)",
+  "category": "nachtisch",
+  "emoji": "🤍",
+  "colors": [
+   "#f5e6ca",
+   "#c9a66b"
+  ],
+  "blurb": "Zarte weiße Schokoladenmousse, luftig und cremig.",
+  "time_min": 30,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Weiße Schokolade",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Sahne",
+    "amount": 400,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Eier",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 30,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Vanillezucker",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Himbeeren",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Obst & Gemüse"
+   }
+  ],
+  "steps": [
+   "Weiße Schokolade hacken und im Wasserbad schmelzen, leicht abkühlen lassen.",
+   "Eigelb mit Zucker und Vanillezucker über dem Wasserbad cremig schlagen.",
+   "Schokolade unter die Eigelbmasse rühren.",
+   "Sahne und Eiweiß getrennt steif schlagen, erst Sahne, dann Eischnee unterheben.",
+   "In Gläser füllen und mindestens 4 Stunden kalt stellen.",
+   "Mit Himbeeren garnieren."
+  ]
+ },
+ {
+  "id": "birnen-rotwein",
+  "name": "Birnen in Rotwein",
+  "category": "nachtisch",
+  "emoji": "🍐",
+  "colors": [
+   "#7b1e3a",
+   "#c97b84"
+  ],
+  "blurb": "Zart gegarte Birnen in würzigem Rotweinsud mit Zimt und Nelken.",
+  "time_min": 50,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Birnen",
+    "amount": 6,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Rotwein",
+    "amount": 750,
+    "unit": "ml",
+    "aisle": "Getränke"
+   },
+   {
+    "item": "Zucker",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zimtstange",
+    "amount": 2,
+    "unit": "Stk",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Nelken",
+    "amount": 4,
+    "unit": "Stk",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Zitrone",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Sternanis",
+    "amount": 2,
+    "unit": "Stk",
+    "aisle": "Gewürze & Öle"
+   }
+  ],
+  "steps": [
+   "Birnen schälen, Stiel dranlassen, mit Zitronensaft beträufeln.",
+   "Rotwein mit Zucker, Zimt, Nelken, Sternanis und Zitronenschale aufkochen.",
+   "Birnen hineinlegen und bei kleiner Hitze 25–30 Minuten ziehen lassen.",
+   "Birnen herausnehmen und den Sud sirupartig einkochen.",
+   "Birnen mit Sirup übergießen und lauwarm oder kalt servieren."
+  ]
+ },
+ {
+  "id": "rote-gruetze",
+  "name": "Rote Grütze",
+  "category": "nachtisch",
+  "emoji": "🫐",
+  "colors": [
+   "#9b1d42",
+   "#e85d75"
+  ],
+  "blurb": "Fruchtige Beerengrütze mit Vanillesoße – norddeutscher Klassiker.",
+  "time_min": 30,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Rote Beerenmischung, TK",
+    "amount": 750,
+    "unit": "g",
+    "aisle": "Tiefkühl"
+   },
+   {
+    "item": "Kirschsaft",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Getränke"
+   },
+   {
+    "item": "Zucker",
+    "amount": 80,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Speisestärke",
+    "amount": 50,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Vanillepuddingpulver",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Saft und Zucker erhitzen, Beeren zugeben und kurz aufkochen.",
+   "Stärke in wenig kaltem Saft anrühren und einrühren.",
+   "Unter Rühren aufkochen, bis die Grütze bindet.",
+   "In Schälchen füllen und abkühlen lassen.",
+   "Aus Milch und Puddingpulver Vanillesoße kochen.",
+   "Grütze mit Soße servieren."
+  ]
+ },
+ {
+  "id": "orangen-creme",
+  "name": "Orangen-Creme",
+  "category": "nachtisch",
+  "emoji": "🍊",
+  "colors": [
+   "#f9a03f",
+   "#fdd85d"
+  ],
+  "blurb": "Leichte Frischkäse-Creme mit Orangensaft und -abrieb.",
+  "time_min": 30,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Orangen",
+    "amount": 4,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Frischkäse",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Sahne",
+    "amount": 300,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 70,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Gelatine",
+    "amount": 6,
+    "unit": "Stk",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Orangenlikör (optional)",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Getränke"
+   }
+  ],
+  "steps": [
+   "Orangenschale abreiben, Orangen auspressen (ca. 250 ml).",
+   "Gelatine einweichen, in warmem Orangensaft auflösen.",
+   "Frischkäse mit Zucker und Abrieb verrühren, Saft unterrühren.",
+   "Sahne steif schlagen und unterheben.",
+   "In Gläser füllen und 3 Stunden kühlen.",
+   "Mit Orangenfilets garnieren."
+  ]
+ },
+ {
+  "id": "bowle",
+  "name": "Bowle",
+  "category": "nachtisch",
+  "emoji": "🍹",
+  "colors": [
+   "#c8553d",
+   "#f6d55c"
+  ],
+  "blurb": "Fruchtige Winterbowle mit Früchten und Sekt.",
+  "time_min": 20,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Orangen",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Äpfel",
+    "amount": 3,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Weintrauben",
+    "amount": 200,
+    "unit": "g",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Weißwein",
+    "amount": 750,
+    "unit": "ml",
+    "aisle": "Getränke"
+   },
+   {
+    "item": "Sekt",
+    "amount": 750,
+    "unit": "ml",
+    "aisle": "Getränke"
+   },
+   {
+    "item": "Zucker",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Orangenlikör",
+    "amount": 100,
+    "unit": "ml",
+    "aisle": "Getränke"
+   }
+  ],
+  "steps": [
+   "Obst waschen und klein schneiden.",
+   "Mit Zucker und Likör vermengen und 1 Stunde ziehen lassen.",
+   "Gekühlten Weißwein zugeben und weitere 2 Stunden kalt stellen.",
+   "Kurz vor dem Servieren mit Sekt aufgießen.",
+   "Hinweis: Für eine alkoholfreie Variante Weißwein und Likör durch weißen Traubensaft und Sekt durch Mineralwasser oder alkoholfreien Sekt ersetzen."
+  ]
+ },
+ {
+  "id": "joghurt-honig-nuesse",
+  "name": "Joghurt mit Honig und Nüssen",
+  "category": "nachtisch",
+  "emoji": "🍯",
+  "colors": [
+   "#e0a526",
+   "#f8e5b0"
+  ],
+  "blurb": "Cremiger Joghurt mit Honig, knusprigen Nüssen und Granatapfel.",
+  "time_min": 10,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Griechischer Joghurt",
+    "amount": 750,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Honig",
+    "amount": 6,
+    "unit": "EL",
+    "aisle": "Sonstiges"
+   },
+   {
+    "item": "Walnüsse",
+    "amount": 80,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Mandeln",
+    "amount": 50,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Granatapfel",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Zimt",
+    "amount": 1,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   }
+  ],
+  "steps": [
+   "Nüsse grob hacken und in einer Pfanne ohne Fett rösten.",
+   "Joghurt in Gläser oder Schalen verteilen.",
+   "Mit Honig beträufeln.",
+   "Nüsse und Granatapfelkerne darüberstreuen.",
+   "Mit Zimt bestäuben und servieren."
+  ]
+ },
+ {
+  "id": "milchreis",
+  "name": "Milchreis",
+  "category": "nachtisch",
+  "emoji": "🍚",
+  "colors": [
+   "#f5e1a4",
+   "#d4a373"
+  ],
+  "blurb": "Cremiger Milchreis mit Zimt und Zucker, dazu warme Kirschen.",
+  "time_min": 45,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Milchreis",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch",
+    "amount": 1500,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Vanilleschote",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Prise Salz",
+    "amount": 1,
+    "unit": "Prise",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Zimt",
+    "amount": 2,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Kirschen aus dem Glas",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Sonstiges"
+   }
+  ],
+  "steps": [
+   "Milch mit Salz, Zucker und Vanilleschote aufkochen.",
+   "Reis einrühren.",
+   "Bei schwacher Hitze 35–40 Minuten unter häufigem Rühren quellen lassen.",
+   "Vanilleschote entfernen.",
+   "Mit Zimt-Zucker und Kirschen servieren."
+  ]
+ },
+ {
+  "id": "kaiserschmarrn",
+  "name": "Kaiserschmarrn",
+  "category": "nachtisch",
+  "emoji": "🥞",
+  "colors": [
+   "#f2b134",
+   "#b45f06"
+  ],
+  "blurb": "Fluffig-karamellisierter Pfannkuchen-Schmarrn mit Puderzucker und Apfelmus.",
+  "time_min": 35,
+  "difficulty": 2,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Eier",
+    "amount": 6,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Mehl",
+    "amount": 250,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch",
+    "amount": 400,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Rosinen",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 50,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Puderzucker",
+    "amount": 3,
+    "unit": "EL",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Apfelmus",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Sonstiges"
+   }
+  ],
+  "steps": [
+   "Eigelb mit Milch, Mehl und etwas Zucker verrühren.",
+   "Eiweiß steif schlagen und unterheben.",
+   "Butter in einer großen Pfanne erhitzen und Teig mit Rosinen eingießen.",
+   "Von beiden Seiten goldbraun backen.",
+   "Mit zwei Gabeln zerreißen und mit Zucker karamellisieren.",
+   "Mit Puderzucker und Apfelmus servieren."
+  ]
+ },
+ {
+  "id": "dampfnudeln",
+  "name": "Dampfnudeln mit Vanillesoße",
+  "category": "nachtisch",
+  "emoji": "🥟",
+  "colors": [
+   "#e9c46a",
+   "#a47148"
+  ],
+  "blurb": "Fluffige Hefeklöße mit knuspriger Kruste und warmer Vanillesoße.",
+  "time_min": 90,
+  "difficulty": 3,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Mehl",
+    "amount": 500,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Trockenhefe",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch",
+    "amount": 250,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 50,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 80,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Ei",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Prise Salz",
+    "amount": 1,
+    "unit": "Prise",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Vanillepuddingpulver",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch für die Soße",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   }
+  ],
+  "steps": [
+   "Mehl, Hefe, lauwarme Milch, Zucker, Ei, die Hälfte der Butter und Salz zu einem Teig kneten.",
+   "Teig 45 Minuten gehen lassen.",
+   "12 Klöße formen und nochmals 15 Minuten ruhen lassen.",
+   "Restliche Butter mit etwas Wasser und Zucker im weiten Topf erhitzen und Klöße einsetzen.",
+   "Deckel schließen und 25 Minuten ohne Öffnen dämpfen, bis unten eine Kruste entsteht.",
+   "Vanillesoße kochen und zu den Dampfnudeln servieren."
+  ]
+ },
+ {
+  "id": "apfelcrumble",
+  "name": "Apfelcrumble",
+  "category": "nachtisch",
+  "emoji": "🥧",
+  "colors": [
+   "#d98e04",
+   "#8c5e3c"
+  ],
+  "blurb": "Warme Äpfel unter knusprigen Butterstreuseln.",
+  "time_min": 60,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Äpfel",
+    "amount": 1200,
+    "unit": "g",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Mehl",
+    "amount": 200,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 120,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Haferflocken",
+    "amount": 50,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Zimt",
+    "amount": 2,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Zitronensaft",
+    "amount": 2,
+    "unit": "EL",
+    "aisle": "Obst & Gemüse"
+   },
+   {
+    "item": "Vanilleeis",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Tiefkühl"
+   }
+  ],
+  "steps": [
+   "Ofen auf 180 °C vorheizen.",
+   "Äpfel schälen, in Stücke schneiden und mit Zitronensaft, Zimt und etwas Zucker vermischen.",
+   "Mehl, Haferflocken, restlichen Zucker und Butter zu Streuseln verkneten.",
+   "Äpfel in eine Form füllen und mit Streuseln bedecken.",
+   "35–40 Minuten goldbraun backen.",
+   "Warm mit Vanilleeis servieren."
+  ]
+ },
+ {
+  "id": "spekulatius-dessert",
+  "name": "Spekulatius-Dessert",
+  "category": "nachtisch",
+  "emoji": "🍪",
+  "colors": [
+   "#8b5a2b",
+   "#f0d9b5"
+  ],
+  "blurb": "Geschichtetes Gläserdessert mit Spekulatius, Quark und Kirschen.",
+  "time_min": 25,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Spekulatius",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Backwaren"
+   },
+   {
+    "item": "Quark",
+    "amount": 500,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Mascarpone",
+    "amount": 250,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Sahne",
+    "amount": 200,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 60,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Kirschen aus dem Glas",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Sonstiges"
+   },
+   {
+    "item": "Zimt",
+    "amount": 1,
+    "unit": "TL",
+    "aisle": "Gewürze & Öle"
+   }
+  ],
+  "steps": [
+   "Spekulatius grob zerbröseln.",
+   "Quark, Mascarpone, Zucker und Zimt verrühren.",
+   "Sahne steif schlagen und unterheben.",
+   "Abwechselnd Kekse, Creme und Kirschen in Gläser schichten.",
+   "Mindestens 2 Stunden durchziehen lassen."
+  ]
+ },
+ {
+  "id": "zimtschnecken",
+  "name": "Zimtschnecken",
+  "category": "nachtisch",
+  "emoji": "🌀",
+  "colors": [
+   "#c97b2c",
+   "#f3d9a4"
+  ],
+  "blurb": "Weiche Hefeschnecken mit Zimt-Zucker-Füllung und Zuckerguss.",
+  "time_min": 100,
+  "difficulty": 3,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Mehl",
+    "amount": 500,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Trockenhefe",
+    "amount": 1,
+    "unit": "Pck",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch",
+    "amount": 250,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Butter",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 120,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Ei",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zimt",
+    "amount": 3,
+    "unit": "EL",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Prise Salz",
+    "amount": 1,
+    "unit": "Prise",
+    "aisle": "Gewürze & Öle"
+   },
+   {
+    "item": "Puderzucker",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   }
+  ],
+  "steps": [
+   "Mehl, Hefe, lauwarme Milch, 50 g Zucker, 50 g Butter, Ei und Salz zu einem Teig kneten und 45 Minuten gehen lassen.",
+   "Restliche Butter mit Zimt und restlichem Zucker verrühren.",
+   "Teig zu einem Rechteck ausrollen und mit der Zimtmasse bestreichen.",
+   "Aufrollen und in 12 Scheiben schneiden.",
+   "Auf einem Blech 20 Minuten gehen lassen und bei 190 °C 18–20 Minuten backen.",
+   "Puderzucker mit etwas Wasser verrühren und über die Schnecken träufeln."
+  ]
+ },
+ {
+  "id": "waffeln",
+  "name": "Waffeln (mit heißen Kirschen, Eis, Sahne, Schokolade und Früchten)",
+  "category": "nachtisch",
+  "emoji": "🧇",
+  "colors": [
+   "#e9a23b",
+   "#8d3b2c"
+  ],
+  "blurb": "Knusprige Waffeln mit Toppings nach Wahl.",
+  "time_min": 45,
+  "difficulty": 1,
+  "vegetarian": true,
+  "image_url": null,
+  "image_credit": null,
+  "ingredients": [
+   {
+    "item": "Mehl",
+    "amount": 300,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Butter",
+    "amount": 150,
+    "unit": "g",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Eier",
+    "amount": 4,
+    "unit": "Stk",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Zucker",
+    "amount": 80,
+    "unit": "g",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Milch",
+    "amount": 300,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Backpulver",
+    "amount": 1,
+    "unit": "TL",
+    "aisle": "Trockenwaren"
+   },
+   {
+    "item": "Kirschen aus dem Glas",
+    "amount": 1,
+    "unit": "Stk",
+    "aisle": "Sonstiges"
+   },
+   {
+    "item": "Vanilleeis",
+    "amount": 500,
+    "unit": "ml",
+    "aisle": "Tiefkühl"
+   },
+   {
+    "item": "Sahne",
+    "amount": 200,
+    "unit": "ml",
+    "aisle": "Milch & Eier"
+   },
+   {
+    "item": "Schokoladensoße",
+    "amount": 100,
+    "unit": "ml",
+    "aisle": "Sonstiges"
+   },
+   {
+    "item": "Bananen",
+    "amount": 2,
+    "unit": "Stk",
+    "aisle": "Obst & Gemüse"
+   }
+  ],
+  "steps": [
+   "Weiche Butter mit Zucker und Eiern schaumig rühren.",
+   "Mehl mit Backpulver abwechselnd mit der Milch unterrühren.",
+   "Teig 10 Minuten quellen lassen.",
+   "Waffeleisen vorheizen, Waffeln goldbraun ausbacken.",
+   "Kirschen erhitzen, Sahne schlagen, Bananen schneiden.",
+   "Waffeln mit Kirschen, Eis, Sahne, Schokosoße und Früchten servieren."
+  ]
+ }
+]
