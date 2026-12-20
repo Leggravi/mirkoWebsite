@@ -54,23 +54,19 @@ Du brauchst: deinen GitHub-Account, einen kostenlosen Cloudflare-Account und [No
    npx wrangler deploy
    ```
    Am Ende steht eine Adresse wie `https://weihnachtsessen-api.DEINNAME.workers.dev`. **Kopiere sie.**
-   
-   leggravi.workers.dev
-   
-   https://dash.cloudflare.com/299139e63e162c3ecac789aecedb0a99/workers/subdomain
 2. Admin-Passwort festlegen (das brauchst nur du):
    ```
    npx wrangler secret put ADMIN_TOKEN
    ```
-   Passwort eintippen (es wird nicht angezeigt) und Enter. Nimm etwas, das man nicht errät. P: PLeggravi!
-3. Test: Öffne `https://weihnachtsessen-api.leggravi.workers.dev/api/ping` im Browser. Es muss `{"ok":true}` erscheinen.
+   Passwort eintippen (es wird nicht angezeigt) und Enter. Nimm etwas, das man nicht errät.
+3. Test: Öffne `https://weihnachtsessen-api.DEINNAME.workers.dev/api/ping` im Browser. Es muss `{"ok":true}` erscheinen.
 
 ## 5. Seite und Server verbinden
 
 1. In `config.js` die Worker-Adresse eintragen (ohne `/` am Ende):
    ```js
    window.APP_CONFIG = {
-     API_BASE: "https://weihnachtsessen-api.leggravi.workers.dev",
+     API_BASE: "https://weihnachtsessen-api.DEINNAME.workers.dev",
    };
    ```
    Auf GitHub: Datei öffnen, Stift-Symbol, ändern, **Commit changes**.

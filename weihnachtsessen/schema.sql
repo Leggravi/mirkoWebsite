@@ -70,3 +70,15 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('days',     '["24. Dez","25. Dez","26. Dez","27. Dez","28. Dez","29. Dez","30. Dez","31. Dez","1. Jan"]'),
   ('deadline', ''),
   ('final_menu', '');
+
+-- Gemeinsamer Planer (der Worker legt diese Tabellen bei Bedarf auch selbst an)
+CREATE TABLE IF NOT EXISTS proposals (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, author_id INTEGER NOT NULL, title TEXT NOT NULL,
+  note TEXT NOT NULL DEFAULT '', menu TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS proposal_likes (
+  proposal_id INTEGER NOT NULL, participant_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (proposal_id, participant_id));
+CREATE TABLE IF NOT EXISTS proposal_comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, proposal_id INTEGER NOT NULL, participant_id INTEGER NOT NULL,
+  text TEXT NOT NULL, edited_at TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));

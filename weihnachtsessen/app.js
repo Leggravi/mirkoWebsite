@@ -2,11 +2,11 @@
 const S = {
   me: null, settings: null, dishes: [], progress: null,
   tab: 'vote', i: 0, pending: {}, overview: null, filter: 'all', ovCat: 'all', ovMode: 'rank',
-  draft: null, rtab: 'menu', persons: null, shopDay: 'all',
+  ed: null, rtab: 'menu', persons: null, shopDay: 'all', ovQ: '', ovFilter: 'all', ovSort: 'total', ovPerson: '', shopMode: 'trips',
 };
 let viewToken = 0;
 
-const byId = () => Object.fromEntries(S.dishes.map((d) => [d.id, d]));
+const byId = () => Object.fromEntries([...(window.PlanData ? PlanData.EXTRAS : []), ...S.dishes].map((d) => [d.id, d]));
 const order = () => [...S.dishes].sort((a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category) || (a.is_custom - b.is_custom));
 const rated = () => S.dishes.filter((d) => d.my_score !== null && d.my_score !== undefined);
 const unrated = () => S.dishes.filter((d) => d.my_score === null || d.my_score === undefined);
@@ -39,10 +39,10 @@ async function loadState() {
 // ---------- Gerüst ----------
 function tabs() {
   const t = [];
-  if (hasMenu()) t.push(['result', '🎄 Auflösung']);
-  if (!isClosed()) t.push(['vote', '🗳️ Abstimmen'], ['mine', '📝 Meine Antworten'], ['ideas', '💡 Ideen']);
-  t.push(['overview', '📊 Überblick'], ['archive', '📚 Archiv']);
-  if (S.me.admin) t.push(['admin', '🔧 Admin']);
+  if (hasMenu()) t.push(['result', 'Auflösung']);
+  if (!isClosed()) t.push(['vote', 'Abstimmen'], ['mine', 'Meine Antworten'], ['ideas', 'Ideen']);
+  t.push(['overview', 'Überblick'], ['planer', 'Planer'], ['archive', 'Archiv']);
+  if (S.me.admin) t.push(['admin', 'Admin']);
   return t;
 }
 
@@ -56,8 +56,8 @@ function countdown() {
 }
 
 function renderShell() {
-  if (hasMenu() && !['result', 'overview', 'archive', 'admin'].includes(S.tab)) S.tab = 'result';
-  if (isClosed() && !hasMenu() && !['overview', 'archive', 'admin'].includes(S.tab)) S.tab = 'overview';
+  if (hasMenu() && !['result', 'overview', 'planer', 'archive', 'admin'].includes(S.tab)) S.tab = 'result';
+  if (isClosed() && !hasMenu() && !['overview', 'planer', 'archive', 'admin'].includes(S.tab)) S.tab = 'overview';
   const fresh = todo().length;
   $('#app').innerHTML = `
     <header class="top">
@@ -76,7 +76,7 @@ function setTab(t) { S.tab = t; renderShell(); scrollTo({ top: 0 }); }
 
 async function renderView() {
   const token = ++viewToken; const v = $('#view'); if (!v) return;
-  const views = { vote: viewVote, mine: viewMine, ideas: viewIdeas, overview: viewOverview, archive: viewArchive, admin: viewAdmin, result: viewResult };
+  const views = { vote: viewVote, mine: viewMine, ideas: viewIdeas, overview: viewOverview, planer: viewPlaner, archive: viewArchive, admin: viewAdmin, result: viewResult };
   const html = await (views[S.tab] || viewVote)();
   if (token !== viewToken) return;
   v.innerHTML = html;
@@ -210,65 +210,6 @@ function viewIdeas() {
 // ---------- Überblick ----------
 const todo = () => S.dishes.filter((d) => !d.locked && d.my_score == null);
 
-function daysBody(sm) {
-  const rows = S.settings.days.map((day) => {
-    const list = S.dishes
-      .map((d) => ({ d, n: sm[d.id]?.days?.[day] || 0, tot: sm[d.id]?.total ?? 0 }))
-      .filter((x) => x.n > 0)
-      .sort((a, b) => b.n - a.n || b.tot - a.tot);
-    const wishes = list.reduce((s, x) => s + x.n, 0);
-    return `<div class="group"><h3>${esc(day)}</h3><span class="muted small">${wishes ? wishes + ' Wünsche' : ''}</span></div>` +
-      (list.length
-        ? `<div class="list">${list.slice(0, 6).map((x) => `<div class="item" style="grid-template-columns:40px 1fr auto"><div class="e">${esc(x.d.emoji)}</div>
-            <div><div class="t">${esc(x.d.name)}</div><div class="muted small">${esc(CAT_LABEL[x.d.category])}, ${x.tot > 0 ? '+' : ''}${x.tot} Punkte</div></div>
-            <span class="chip gold">${x.n}× gewünscht</span></div>`).join('')}${list.length > 6 ? `<p class="muted small">und ${list.length - 6} weitere</p>` : ''}</div>`
-        : '<p class="muted small">Für diesen Tag hat noch niemand etwas gewünscht.</p>');
-  }).join('');
-  return rows + '<p class="muted small" style="margin-top:18px">Gezählt werden Wunschtage bei positiv bewerteten Gerichten. „Egal“ zählt für keinen bestimmten Tag.</p>';
-}
-
-async function viewOverview() {
-  const locked = !(S.me.submitted || S.me.admin || isClosed());
-  if (locked) return `<div class="panel lock"><div class="big">🔒</div><h2>Noch zugedeckt</h2>
-    <p class="muted" style="max-width:420px;margin:10px auto">Damit sich niemand beeinflussen lässt, siehst du die Ergebnisse erst, wenn du deine eigene Abstimmung abgegeben hast.</p>
-    <button class="btn" data-act="submit" style="margin-top:12px">Jetzt abgeben</button></div>`;
-  let ov;
-  try { [ov] = await Promise.all([api('/api/overview'), loadState()]); } catch (e) { return `<p class="muted">${esc(e.message)}</p>`; }
-  S.overview = ov;
-  const sm = Object.fromEntries(ov.stats.map((s) => [s.id, s]));
-  const showNames = !!ov.votes;
-  const open = todo().length;
-  const head = `
-    ${open ? `<div class="panel row"><div><b>${open} Gerichte warten auf deine Stimme.</b><p class="muted small">Neue Ideen sind dazugekommen. Gib auch dafür Punkte ab.</p></div><button class="btn" data-act="tab" data-id="vote">Bewerten</button></div>` : ''}
-    <div class="panel"><h3>${ov.people.filter((p) => p.submitted).length} von ${ov.people.length} haben abgegeben</h3>
-      <div class="row" style="gap:6px;margin-top:8px">${ov.people.map((p) => `<span class="chip ${p.submitted ? 'pine' : ''}" style="flex:0 0 auto">${p.submitted ? '✓' : '…'} ${esc(p.name)}</span>`).join('')}</div></div>
-    <div class="catpills">${[['rank', 'Rangliste'], ['days', 'Nach Tagen']].map(([k, l]) => `<button data-act="ovmode" data-id="${k}" class="${S.ovMode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  if (S.ovMode === 'days') return head + daysBody(sm);
-
-  const cats = S.ovCat === 'all' ? CAT_ORDER : [S.ovCat];
-  const body = cats.map((c) => {
-    const list = S.dishes.filter((d) => d.category === c).sort((a, b) => (sm[b.id]?.total ?? 0) - (sm[a.id]?.total ?? 0) || (sm[b.id]?.avg ?? 0) - (sm[a.id]?.avg ?? 0));
-    return `<div class="group"><h3>${CAT_EMOJI[c]} ${CAT_LABEL[c]}</h3></div>` + list.map((d, i) => {
-      const s = sm[d.id] || { n: 0, total: 0, avg: 0, loves: 0, vetos: 0, pos: 0, neg: 0, days: {} };
-      const topDay = Object.entries(s.days).filter(([k]) => k !== 'egal').sort((a, b) => b[1] - a[1])[0];
-      const contested = s.pos >= 2 && s.neg >= 2;
-      const names = showNames ? ov.votes.filter((v) => v.dish_id === d.id).sort((a, b) => b.score - a.score) : [];
-      const mineTxt = d.my_score != null ? `deins: ${d.my_score > 0 ? '+' : ''}${d.my_score}` : d.locked ? 'von dir nicht bewertet' : '<span style="color:var(--gold)">von dir noch offen</span>';
-      return `<div class="rank"><div class="n">${i + 1}</div><div class="e">${esc(d.emoji)}</div>
-        <div><div class="t" style="font-weight:600">${esc(d.name)} ${contested ? '<span class="chip berry">Streitfall</span>' : ''}${d.is_custom ? ' <span class="chip gold">Idee</span>' : ''}</div>
-          <div class="bar" title="Durchschnitt ${s.avg.toFixed(1)}"><i style="width:${s.n ? Math.max(3, (s.avg + 2) / 5 * 100) : 0}%"></i></div>
-          <div class="stats"><span><b style="color:var(--snow)">${s.total > 0 ? '+' : ''}${s.total}</b> Punkte</span><span>Ø ${s.n ? s.avg.toFixed(1).replace('.', ',') : '-'}</span><span>${s.n} Stimmen</span>
-            ${s.loves ? `<span>🔥 ${s.loves}× Unbedingt</span>` : ''}${s.vetos ? `<span>🚫 ${s.vetos}× Bloß nicht</span>` : ''}
-            ${topDay ? `<span>📅 meist ${esc(topDay[0])} (${topDay[1]})</span>` : ''}
-            <span>${mineTxt}</span>
-            <button class="btn ghost small" style="padding:1px 9px" data-act="comments" data-id="${esc(d.id)}">💬 ${d.comment_count || 0}</button></div>
-          ${names.length ? `<details class="small" style="margin-top:4px"><summary class="muted">Wer hat wie gestimmt</summary>${names.map((v) => `${esc(v.name)} <b>${v.score > 0 ? '+' : ''}${v.score}</b>${v.day ? ' (' + esc(v.day) + ')' : ''}`).join(' · ')}</details>` : ''}
-        </div></div>`;
-    }).join('');
-  }).join('');
-  return head + `<div class="catpills">${[['all', 'Alle'], ...CAT_ORDER.map((c) => [c, CAT_LABEL[c]])].map(([k, l]) => `<button data-act="ovcat" data-id="${k}" class="${S.ovCat === k ? 'on' : ''}">${l}</button>`).join('')}</div>` + body;
-}
-
 // ---------- Archiv ----------
 async function viewArchive() {
   let r; try { r = await api('/api/archive'); } catch (e) { return `<p class="muted">${esc(e.message)}</p>`; }
@@ -299,7 +240,7 @@ function doorsHTML(menu, dm, open) {
     <div class="door ${open ? 'open' : ''}" data-i="${i}"><div class="in">
       <div class="face front"><b>${esc(String(parseInt(d.day) || d.day.slice(0, 2)))}</b><span>${esc(d.day)}</span></div>
       <div class="face back"><h3>${esc(d.day)}</h3>
-        ${slotHTML('Zum Start', dm[d.suppen])}${slotHTML('Hauptgang', dm[d.mittag])}${slotHTML('Nachtisch', dm[d.nachtisch])}
+        ${slotHTML('Zum Start', dm[d.suppen])}${slotHTML('Hauptgang', dm[d.mittag])}${slotHTML('Nachtisch', dm[d.nachtisch])}${slotHTML('Dazu', dm[d.salat])}
         ${!d.suppen && !d.mittag && !d.nachtisch ? '<p class="muted">Frei</p>' : ''}</div></div></div>`).join('')}</div>
     ${menu.extras?.length ? `<p class="center muted">Zum Naschen zwischendurch: ${menu.extras.map((id) => dm[id] ? esc(dm[id].emoji + ' ' + dm[id].name) : '').filter(Boolean).join(', ')}</p>` : ''}`;
 }
@@ -318,7 +259,7 @@ function resultBody(menu, dm, persons, open) {
   const sub = [['menu', 'Menü'], ['shop', 'Einkaufsliste'], ['cook', 'Kochplan & Rezepte']];
   return `<div class="subtabs noprint">${sub.map(([k, l]) => `<button class="tab" data-act="rtab" data-id="${k}" ${S.rtab === k ? 'aria-current="page"' : ''}>${l}</button>`).join('')}
     <span style="flex:1"></span><label class="small" style="margin:0;display:flex;align-items:center;gap:6px">Personen <input type="number" min="1" max="50" value="${persons}" data-act="persons" style="width:70px"></label></div>
-    ${S.rtab === 'menu' ? doorsHTML(menu, dm, open) + `<p class="center noprint"><button class="btn ghost" onclick="print()">Menü drucken</button></p>` : ''}
+    ${S.rtab === 'menu' ? doorsHTML(menu, dm, open) + `<p class="center noprint"><button class="btn ghost" onclick="print()">Menü drucken</button></p>` + printMenuHTML(menu, dm) : ''}
     ${S.rtab === 'shop' ? shopHTML(menu, dm, persons) : ''}
     ${S.rtab === 'cook' ? cookHTML(menu, dm, persons) : ''}`;
 }
@@ -329,38 +270,6 @@ function shopMenu(menu) {
   return { days: day ? [day] : [], extras: [] };
 }
 const shopTitle = () => S.settings.title + (S.shopDay === 'all' ? '' : ' (' + S.shopDay + ')');
-
-function shopHTML(menu, dm, persons) {
-  const groups = buildShopping(shopMenu(menu), dm, persons);
-  const key = 'we_chk_' + persons + '_' + S.shopDay + '_' + menuKey();
-  let chk = {}; try { chk = JSON.parse(store.get(key, '{}')); } catch {}
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
-  return `<div class="panel"><div class="row noprint"><div><h3>Einkaufsliste für ${persons} Personen</h3><p class="muted small">${total} Posten, nach Abteilung sortiert. Häkchen bleiben auf diesem Gerät gespeichert.</p></div>
-      <select data-act="shopday" aria-label="Einkaufsliste für" style="flex:0 1 150px"><option value="all">Alle Tage</option>${menu.days.map((d) => `<option value="${esc(d.day)}" ${S.shopDay === d.day ? 'selected' : ''}>nur ${esc(d.day)}</option>`).join('')}</select>
-      <button class="btn small ghost" data-act="copyshop">Kopieren</button><button class="btn small ghost" data-act="dlshop">.txt</button><button class="btn small ghost" onclick="print()">Drucken</button></div>
-    ${groups.map((g) => `<div class="aisle">${esc(g.aisle)}</div><div class="shop">${g.items.map((i) => `
-      <label class="${chk[i.key] ? 'done' : ''}"><input type="checkbox" data-act="chk" data-id="${esc(key)}" data-k="${esc(i.key)}" ${chk[i.key] ? 'checked' : ''}>
-        <span class="amt">${esc(fmtAmt(i.amount, i.unit))}</span><span>${esc(i.item)}<span class="from">${esc(i.from.join(', '))}</span></span></label>`).join('')}</div>`).join('')}</div>`;
-}
-
-function cookHTML(menu, dm, persons) {
-  const meal = store.get('we_meal', '18:00'); const f = persons / 6;
-  const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
-  const fmtT = (m) => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  const recipe = (d) => `<details class="panel" style="margin:8px 0"><summary style="cursor:pointer"><b>${esc(d.emoji)} ${esc(d.name)}</b> <span class="muted small">${d.time_min ? d.time_min + ' Min.' : ''}</span></summary>
-      <ul>${(d.ingredients || []).map((i) => `<li>${esc(fmtAmt(i.amount * f, i.unit))} ${esc(i.item)}</li>`).join('')}</ul>
-      <ol>${(d.steps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></details>`;
-  return `<div class="panel row noprint"><div><h3>Wann soll gegessen werden?</h3><p class="muted small">Daraus rechne ich, wann du mit jedem Gericht anfangen solltest.</p></div>
-      <input type="time" value="${esc(meal)}" data-act="meal" style="max-width:130px"></div>
-    ${menu.days.map((d) => {
-      const items = ['suppen', 'mittag', 'nachtisch'].map((k) => dm[d[k]]).filter(Boolean);
-      const plan = items.map((x) => ({ x, at: toMin(meal) - (x.time_min || 30) })).sort((a, b) => a.at - b.at);
-      return `<div class="group"><h3>${esc(d.day)}</h3></div>
-        ${plan.map((p) => `<div class="tl"><span class="at">ab ${fmtT(p.at)}</span> ${esc(p.x.emoji)} ${esc(p.x.name)}</div>`).join('') || '<p class="muted">Kein Gericht geplant.</p>'}
-        ${items.map(recipe).join('')}`;
-    }).join('')}
-    ${menu.extras?.length ? `<div class="group"><h3>Extras</h3></div>${menu.extras.map((id) => dm[id]).filter(Boolean).map(recipe).join('')}` : ''}`;
-}
 
 function afterResult() { /* Platzhalter für spätere Hooks */ }
 
@@ -391,7 +300,9 @@ async function viewAdmin() {
   let ov; try { ov = await api('/api/overview'); } catch (e) { return `<p class="muted">${esc(e.message)}</p>`; }
   S.overview = ov;
   const st = S.settings; const sm = Object.fromEntries(ov.stats.map((s) => [s.id, s]));
-  if (!S.draft) S.draft = st.final_menu ? JSON.parse(JSON.stringify(st.final_menu)) : autoMenu(S.dishes, ov.stats, st.days, ov.people.filter((p) => p.submitted).length || ov.people.length);
+  S.overviewAt = Date.now();
+  try { S.adminProps = (await api('/api/proposals')).proposals; } catch { S.adminProps = []; }
+  if (!S.ed || S.ed.target !== 'admin') edStart({ menu: st.final_menu || null, target: 'admin' });
   const opts = (cat, sel) => `<option value="">(nichts)</option>` + S.dishes.filter((d) => d.category === cat).sort((a, b) => (sm[b.id]?.total ?? 0) - (sm[a.id]?.total ?? 0))
     .map((d) => `<option value="${esc(d.id)}" ${d.id === sel ? 'selected' : ''}>${esc(d.emoji)} ${esc(d.name)} (${sm[d.id]?.total ?? 0})</option>`).join('');
   const dl = st.deadline ? st.deadline.slice(0, 16) : '';
@@ -402,26 +313,21 @@ async function viewAdmin() {
       ? `<button class="btn ghost" data-act="phase" data-id="voting">Abstimmung wieder öffnen</button>`
       : `<button class="btn berry" data-act="phase" data-id="closed">Abstimmung beenden</button>`}</div></div>
 
-  <div class="panel"><h3>Menü zusammenstellen</h3>
-    <p class="muted small">Der Vorschlag nimmt die beliebtesten Gerichte und verteilt sie nach den Wunschtagen. Du kannst alles ändern.</p>
-    <div class="row"><button class="btn small" data-act="automenu">Neu vorschlagen</button></div>
-    ${S.draft.days.map((d, i) => `<div class="group"><h3>${esc(d.day)}</h3></div><div class="row">
-      <div><label>Zum Start</label><select data-act="dslot" data-i="${i}" data-k="suppen">${opts('suppen', d.suppen)}</select></div>
-      <div><label>Hauptgang</label><select data-act="dslot" data-i="${i}" data-k="mittag">${opts('mittag', d.mittag)}</select></div>
-      <div><label>Nachtisch</label><select data-act="dslot" data-i="${i}" data-k="nachtisch">${opts('nachtisch', d.nachtisch)}</select></div></div>`).join('')}
-    <div class="group"><h3>Extras zum Naschen</h3></div>
-    <div class="row">${[0, 1, 2].map((i) => `<select data-act="dextra" data-i="${i}">${opts('nachtisch', S.draft.extras?.[i])}</select>`).join('')}</div>
-    <div class="row" style="margin-top:16px"><button class="btn ghost" data-act="savedraft">Entwurf speichern</button>
-      <button class="btn" data-act="publish">Veröffentlichen & Abstimmung beenden</button>
-      <button class="btn ghost" data-act="archive">Ins Archiv legen</button></div></div>
+  ${adminMenuPanel(S.adminProps)}
 
   <div class="panel"><h3>Einstellungen</h3><form id="setForm">
     <label for="stt">Titel</label><input id="stt" type="text" value="${esc(st.title)}">
     <div class="row"><div><label for="stp">Personen</label><input id="stp" type="number" min="1" max="50" value="${st.persons}"></div>
-      <div><label for="std">Tage (mit Komma trennen)</label><input id="std" type="text" value="${esc(st.days.join(', '))}"></div>
       <div><label for="stl">Ende der Abstimmung</label><input id="stl" type="datetime-local" value="${esc(dl)}"></div></div>
-    <button class="btn" style="margin-top:12px" type="submit">Speichern</button></form>
-    <p class="muted small">Tage ändern lohnt sich nur vor der Abstimmung: Bereits abgegebene Wunschtage bleiben sonst bei den alten Namen hängen.</p></div>
+    <h4 style="margin-top:14px">Tage</h4>
+    <p class="muted small">Aktuell: ${esc(st.days.join(', '))} (${st.days.length} Tage)</p>
+    <div class="row"><div><label for="sds">Erster Tag</label><input id="sds" type="date" value="${esc((st.day_dates || [])[0] || '')}"></div>
+      <div><label for="sde">Letzter Tag</label><input id="sde" type="date" value="${esc((st.day_dates || []).slice(-1)[0] || '')}"></div>
+      <div style="flex:0 1 auto;align-self:end"><button type="button" class="btn small ghost" data-act="days-xmas">24. Dez bis 1. Jan</button></div></div>
+    <p class="muted small">Leer lassen, um die Tage nicht zu ändern. Bereits abgegebene Wunschtage für Tage außerhalb des neuen Zeitraums gehen verloren.</p>
+    <button class="btn" style="margin-top:12px" type="submit">Speichern</button></form></div>
+  <div class="panel"><h3>Daten sichern</h3><p class="muted small">Lädt alle Stimmen, Kommentare, Ideen, Vorschläge und Einstellungen als Datei herunter. Am besten vor jeder größeren Änderung.</p>
+    <button class="btn ghost" data-act="export">Sicherung herunterladen</button></div>
 
   <div class="panel"><h3>Gerichte & Bilder</h3>
     <p class="muted small">Trag bei einem Gericht einen Bild-Link (https://…) ein, damit statt des Emojis ein Foto erscheint. Gut geeignet: Bilder von Unsplash oder Wikimedia Commons. Die Quellenangabe erscheint auf dem Bild.</p>
@@ -488,17 +394,18 @@ document.addEventListener('click', async (e) => {
     case 'ovcat': S.ovCat = id; return renderView();
     case 'reveal': return doReveal();
     case 'rtab': S.rtab = id; return renderView();
-    case 'copyshop': { const g = buildShopping(shopMenu(S.settings.final_menu), byId(), S.persons); try { await navigator.clipboard.writeText(shoppingText(g, shopTitle())); toast('Liste kopiert'); } catch { toast('Kopieren nicht möglich', true); } return; }
-    case 'dlshop': { const g = buildShopping(shopMenu(S.settings.final_menu), byId(), S.persons); return download('einkaufsliste.txt', shoppingText(g, shopTitle())); }
+    case 'copyshop': { const tx = shoppingTextNew(S.settings.final_menu, byId(), S.persons, S.settings.title, S.shopDay === 'all' ? null : S.shopDay); try { await navigator.clipboard.writeText(tx); toast('Liste kopiert'); } catch { toast('Kopieren nicht möglich', true); } return; }
+    case 'dlshop': { return download('einkaufsliste.txt', shoppingTextNew(S.settings.final_menu, byId(), S.persons, S.settings.title, S.shopDay === 'all' ? null : S.shopDay)); }
     case 'arch-dl': { const a = S.archive.find((x) => x.id == id); const dd = a.data; return download(`einkaufsliste-${a.year}.txt`, shoppingText(buildShopping(dd.menu, dd.dishes, dd.persons || 6), a.title)); }
     case 'arch-del': if (confirm('Diesen Archiv-Eintrag wirklich löschen?')) { try { await api('/api/admin/archive/' + id, { method: 'DELETE' }); renderView(); } catch (err) { toast(err.message, true); } } return;
     // Admin
     case 'phase': if (await adminCall('/api/admin/settings', { phase: id }, id === 'closed' ? 'Abstimmung beendet' : 'Abstimmung wieder offen')) await refreshAll(); return;
-    case 'automenu': { const ov = S.overview; S.draft = autoMenu(S.dishes, ov.stats, S.settings.days, ov.people.filter((p) => p.submitted).length || ov.people.length); return renderView(); }
-    case 'savedraft': if (await adminCall('/api/admin/menu', { menu: S.draft }, 'Entwurf gespeichert')) await refreshAll(); return;
-    case 'publish': if (confirm('Menü veröffentlichen und die Abstimmung beenden? Alle sehen dann die Auflösung.')) { if (await adminCall('/api/admin/menu', { menu: { ...S.draft, persons: S.settings.persons }, close: true }, 'Veröffentlicht')) { S.persons = S.settings.persons; S.tab = 'result'; await refreshAll(); } } return;
+    case 'savedraft': if (await adminCall('/api/admin/menu', { menu: S.ed.menu }, 'Entwurf gespeichert')) { const k = S.ed; await loadState(); S.ed = k; } return;
+    case 'export': { try { const x = await api('/api/admin/export'); return download('weihnachtsessen-sicherung-' + todayIso() + '.json', JSON.stringify(x, null, 1)); } catch (err) { toast(err.message, true); } return; }
+    case 'days-xmas': { const y = new Date().getFullYear(); $('#sds').value = `${y}-12-24`; $('#sde').value = `${y + 1}-01-01`; return; }
+    case 'publish': if (confirm('Menü veröffentlichen und die Abstimmung beenden? Alle sehen dann die Auflösung.')) { if (await adminCall('/api/admin/menu', { menu: { ...S.ed.menu, persons: S.settings.persons }, close: true }, 'Veröffentlicht')) { S.persons = S.settings.persons; S.tab = 'result'; await refreshAll(); } } return;
     case 'archive': {
-      const menu = S.draft; const dm = {}; for (const i of menuDishIds(menu)) { const d = byId()[i]; if (d) dm[i] = { id: d.id, name: d.name, emoji: d.emoji, ingredients: d.ingredients, steps: d.steps, time_min: d.time_min, category: d.category }; }
+      const menu = S.ed.menu; const dm = {}; for (const i of menuDishIds(menu)) { const d = byId()[i]; if (d) dm[i] = { id: d.id, name: d.name, emoji: d.emoji, ingredients: d.ingredients, steps: d.steps, time_min: d.time_min, category: d.category }; }
       const sm = Object.fromEntries(S.overview.stats.map((s) => [s.id, s]));
       const top = S.dishes.map((d) => ({ name: d.name, emoji: d.emoji, total: sm[d.id]?.total ?? 0 })).sort((a, b) => b.total - a.total).slice(0, 8);
       const year = new Date().getFullYear();
@@ -508,8 +415,8 @@ document.addEventListener('click', async (e) => {
     case 'hidedish': if (confirm('Dieses Gericht aus der Liste entfernen?') && await adminCall('/api/admin/dish', { id, delete: true }, 'Entfernt')) { await loadState(); renderView(); } return;
     case 'preopen': if (await adminCall('/api/admin/participant', { name: id, action: 'reopen' }, 'Zurückgesetzt')) renderView(); return;
     case 'pdel': if (confirm(`${id} samt allen Stimmen löschen?`) && await adminCall('/api/admin/participant', { name: id, action: 'delete' }, 'Gelöscht')) renderView(); return;
-    case 'reset': { const t = prompt('Das löscht alle Stimmen. Zur Bestätigung RESET eintippen:'); if (t === 'RESET' && await adminCall('/api/admin/reset', { confirm: 'RESET' }, 'Neue Runde gestartet')) { S.draft = null; await refreshAll(); } return; }
-    case 'adminout': AUTH.admin = ''; store.del('we_admin'); S.me.admin = false; S.draft = null; return setTab('vote');
+    case 'reset': { const t = prompt('Das löscht alle Stimmen. Zur Bestätigung RESET eintippen:'); if (t === 'RESET' && await adminCall('/api/admin/reset', { confirm: 'RESET' }, 'Neue Runde gestartet')) { S.ed = null; await refreshAll(); } return; }
+    case 'adminout': AUTH.admin = ''; store.del('we_admin'); S.me.admin = false; S.ed = null; return setTab('vote');
   }
 });
 
@@ -535,8 +442,6 @@ document.addEventListener('change', async (e) => {
     chk[el.dataset.k] = el.checked; store.set(el.dataset.id, JSON.stringify(chk));
     el.closest('label').classList.toggle('done', el.checked); return;
   }
-  if (act === 'dslot') { S.draft.days[Number(el.dataset.i)][el.dataset.k] = el.value || null; return; }
-  if (act === 'dextra') { const ex = S.draft.extras || []; ex[Number(el.dataset.i)] = el.value || null; S.draft.extras = ex.filter(Boolean); return; }
 });
 
 document.addEventListener('submit', async (e) => {
@@ -556,9 +461,18 @@ document.addEventListener('submit', async (e) => {
   if (f.id === 'setForm') {
     e.preventDefault();
     const dl = $('#stl').value;
-    if (await adminCall('/api/admin/settings', { title: $('#stt').value, persons: Number($('#stp').value), days: $('#std').value.split(',').map((x) => x.trim()).filter(Boolean), deadline: dl ? new Date(dl).toISOString() : '' }, 'Gespeichert')) { S.draft = null; await refreshAll(); }
+    if (await adminCall('/api/admin/settings', { title: $('#stt').value, persons: Number($('#stp').value), ...daysFromForm(), deadline: dl ? new Date(dl).toISOString() : '' }, 'Gespeichert')) { S.ed = null; await refreshAll(); }
   }
 });
+
+function daysFromForm() {
+  const a = $('#sds')?.value, b = $('#sde')?.value; if (!a || !b) return {};
+  const M = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const out = [], dates = []; const end = Date.UTC(...b.split('-').map((x, i) => (i === 1 ? x - 1 : +x)));
+  let t = Date.UTC(...a.split('-').map((x, i) => (i === 1 ? x - 1 : +x)));
+  for (; t <= end && out.length < 21; t += 864e5) { const d = new Date(t); out.push(`${d.getUTCDate()}. ${M[d.getUTCMonth()]}`); dates.push(d.toISOString().slice(0, 10)); }
+  return out.length ? { days: out, day_dates: dates } : {};
+}
 
 document.addEventListener('keydown', (e) => {
   if (S.tab !== 'vote' || !S.me || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
