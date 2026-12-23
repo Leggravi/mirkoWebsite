@@ -29,7 +29,10 @@ async function api(path, { method = 'GET', body } = {}) {
   try {
     res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
   } catch {
-    throw new Error('Keine Verbindung zum Server. Bitte Internet prüfen.');
+    if (location.protocol === 'file:') {
+      throw new Error('Die Seite wurde als lokale Datei geöffnet. Öffne stattdessen https://leggravi.github.io/mirkoWebsite/weihnachtsessen/; der Server erlaubt keine Verbindung von file://.');
+    }
+    throw new Error('Keine Verbindung zum Server. Bitte Internetverbindung und Server prüfen.');
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) { const e = new Error(data.error || 'Fehler ' + res.status); e.status = res.status; throw e; }
