@@ -4,9 +4,17 @@
 
 https://leggravi.github.io/mirkoWebsite/weihnachtsessen/index.html
 
-Admin: PLeggravi!
+Admin-Passwort: PLeggravi!
+## Lokal offline testen
 
-https://claude.ai/chat/429c729b-a8cf-3a23-84a0-da74845c9e67 (über hansheinemann)
+1. `start_lokal.sh` starten (Doppelklick oder im Terminal `./start_lokal.sh`).
+2. Im Dateiauswahldialog die heruntergeladene JSON-Sicherung auswählen.
+3. Die lokale Vorschau öffnet sich im Browser. Einen Namen aus der Sicherung eingeben.
+4. Zum Beenden im Infofenster auf **Vorschau beenden** klicken.
+
+Die Vorschau läuft nur auf diesem Rechner, ist schreibgeschützt und verwendet nicht den Cloudflare-Server. Du brauchst Python 3, Zenity und `xdg-open`. Die Sicherung enthält private Abstimmungsdaten und einen Push-Schlüssel; sie bleibt lokal und wird nach dem Beenden entfernt.
+
+(! zuerst updates hochladen! (weil ich mit github viel geändert hatte) ( **stop** https://claude.ai/chat/429c729b-a8cf-3a23-84a0-da74845c9e67 stop!) (über hansheinemann)
 
 
 

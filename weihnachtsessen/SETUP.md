@@ -84,6 +84,14 @@ Ohne Pfad und ohne `/` am Ende. Danach erneut `npx wrangler deploy`.
 
 ---
 
+## Lokale Vorschau aus einer Sicherung
+
+Für die schreibgeschützte Vorschau `start_lokal.sh` starten und die heruntergeladene JSON-Sicherung im Dateiauswahldialog auswählen. Das Skript startet den lokalen Webserver, öffnet den Browser und entfernt die temporäre Sicherung wieder, sobald die Vorschau beendet wird.
+
+Voraussetzungen: Python 3, Zenity und `xdg-open` unter Linux. Die Vorschau liest Menü, Stimmen und Kommentare aus der Sicherung; Schreibzugriffe werden blockiert und der Cloudflare-Server wird nicht angesprochen. Sicherungsdateien enthalten private Abstimmungsdaten und einen Push-Schlüssel und dürfen nicht ins öffentliche Repository hochgeladen werden.
+
+---
+
 ## Benutzung
 
 **Teilnehmende:** Name eingeben, Gerichte bewerten, Wunschtag antippen, abgeben. Mehrere Leute können dasselbe Handy benutzen: oben auf **Wechseln** tippen.

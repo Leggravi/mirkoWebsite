@@ -25,6 +25,7 @@ async function api(path, { method = 'GET', body } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (AUTH.name) headers['X-Name'] = encodeURIComponent(AUTH.name);
   if (AUTH.admin) headers['X-Admin'] = AUTH.admin;
+  if (window.LocalPreview?.active) return window.LocalPreview.api(path, { method, body, headers });
   let res;
   try {
     res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });

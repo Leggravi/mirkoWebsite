@@ -61,10 +61,13 @@ async function doLogin(name) {
 
 function renderLogin() {
   const known = knownPeople();
+  const lead = window.LocalPreview?.active
+    ? 'Gib den Namen einer Person aus der Sicherungsdatei ein. Diese lokale Vorschau ist schreibgeschützt.'
+    : 'Gib jedem Gericht Punkte und such dir einen Wunschtag aus. Fehlt etwas, bring eine eigene Idee mit. Wie die anderen gestimmt haben, siehst du nach deiner Abgabe.';
   $('#app').innerHTML = `<div class="hero">
     <div class="pot">🍲</div>
     <h1>Was kommt an Weihnachten auf den Tisch?</h1>
-    <p class="lead">Gib jedem Gericht Punkte und such dir einen Wunschtag aus. Fehlt etwas, bring eine eigene Idee mit. Wie die anderen gestimmt haben, siehst du nach deiner Abgabe.</p>
+    <p class="lead">${lead}</p>
     ${known.length ? `<div><p class="muted small" style="margin:0 0 6px">Auf diesem Gerät dabei:</p><div class="catpills">${known.map((n) => `<button type="button" data-name="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
     <form id="loginForm">
       <label for="nm">${known.length ? 'Oder neuer Name' : 'Dein Name'}</label>

@@ -1,5 +1,18 @@
 title: "Holz, Herz & Himmel (Mirko)"
+repository: Leggravi/mirkoWebsite
 theme: minima
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - _site/
+  - weihnachtsessen/weihnachtsessen-sicherung-*.json
+  - weihnachtsessen/.local-preview.*.json
 
 plugins:
   - jekyll-feed

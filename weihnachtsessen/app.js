@@ -17,6 +17,13 @@ const homeTab = () => (hasMenu() ? 'result' : isClosed() || S.me?.submitted ? 'o
 
 // ---------- Start ----------
 async function init() {
+  if (window.LocalPreview?.active) {
+    try { await window.LocalPreview.ready; }
+    catch (e) {
+      $('#app').innerHTML = `<div class="hero"><div class="pot">📦</div><h1>Vorschau nicht bereit</h1><p class="lead">${esc(e.message)}</p></div>`;
+      return;
+    }
+  }
   if (!API) return renderSetupHint();
   if (AUTH.name) {
     try { await loadState(); S.i = startIndex(); S.tab = homeTab(); return renderShell(); }
