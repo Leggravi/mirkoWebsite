@@ -191,7 +191,9 @@ function shopHTML(menu, dm, persons) {
     body = byAisle(rows.filter((r) => !r.pantry)).map((g) => `<div class="aisle">${esc(g.aisle)}</div><div class="shop">${g.items.map((i) => shopItem(i, key, chk)).join('')}</div>`).join('');
   }
   const total = rows.length;
-  return `<div class="panel"><div class="row noprint"><div><h3>Einkaufsliste für ${persons} Personen</h3><p class="muted small">${total} Posten, gleiche Zutaten sind zusammengezählt. Tipp auf einen Gerichtsnamen öffnet das Rezept.</p></div>
+  return `<div class="panel shopping-list"><header class="printshop-head"><h1>${esc(S.settings.title)}</h1><h2>Einkaufsliste</h2>
+      <p>Für ${persons} Personen${only ? ` · nur ${esc(only)}` : ''}</p></header>
+    <div class="row noprint"><div><h3>Einkaufsliste für ${persons} Personen</h3><p class="muted small">${total} Posten, gleiche Zutaten sind zusammengezählt. Tipp auf einen Gerichtsnamen öffnet das Rezept.</p></div>
       <select data-act="shopday" aria-label="Für" style="flex:0 1 150px"><option value="all">Alle Tage</option>${menu.days.map((d) => `<option value="${esc(d.day)}" ${S.shopDay === d.day ? 'selected' : ''}>nur ${esc(d.day)}</option>`).join('')}</select>
       ${trips && !only ? `<select data-act="shopmode" aria-label="Ansicht" style="flex:0 1 190px"><option value="trips" ${mode === 'trips' ? 'selected' : ''}>Nach Einkaufstouren</option><option value="all" ${mode === 'all' ? 'selected' : ''}>Alles auf einmal</option></select>` : ''}
       <button class="btn small ghost" data-act="copyshop">Kopieren</button><button class="btn small ghost" data-act="dlshop">.txt</button><button class="btn small ghost" onclick="print()">Drucken</button></div>
@@ -240,7 +242,7 @@ function cookHTML(menu, dm, persons) {
 function printMenuHTML(menu, dm) {
   return `<div class="printmenu"><h1>${esc(S.settings.title)}</h1>${menu.days.map((d) => `<section class="pday"><h2>${esc(d.date ? Shop.labelDay(d.date) : d.day)}</h2>
     ${[['Zum Start', d.suppen], ['Hauptgang', d.mittag], ['Nachtisch', d.nachtisch], ['Dazu', d.salat]].filter(([, id]) => id && dm[id]).map(([l, id]) => `<p><small>${l}</small> ${esc(dm[id].emoji)} ${esc(dm[id].name)}</p>`).join('')}</section>`).join('')}
-    ${menu.extras?.length ? `<section class="pday"><h2>Extras</h2><p>${menu.extras.map((id) => dm[id] ? esc(dm[id].name) : '').filter(Boolean).join(', ')}</p></section>` : ''}</div>`;
+    ${menu.extras?.length ? `<footer class="pextras"><b>Extras:</b> ${menu.extras.map((id) => dm[id] ? esc(dm[id].name) : '').filter(Boolean).join(', ')}</footer>` : ''}</div>`;
 }
 
 document.addEventListener('click', (e) => {

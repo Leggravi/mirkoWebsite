@@ -178,8 +178,9 @@ details.recipe ul,details.recipe ol{padding-left:20px;margin:8px 0;font-size:.92
 }
 @media print{
   body{background:#fff;color:#000}
-  #snow,#confetti,.top,nav.tabs,.subtabs,.noprint,#toasts{display:none!important}
-  #app{max-width:none;padding:0}
+  #snow,#confetti,.lights,.top,nav.tabs,.subtabs,.noprint,#toasts{display:none!important}
+  #app{position:static;z-index:auto;max-width:none;margin:0;padding:0}
+  #view{margin:0;padding:0}
   .panel{border:0;background:none;padding:0}
   .aisle{color:#000}
   .shop label{border-color:#ccc}.shop .from,.muted{color:#555}
@@ -308,6 +309,7 @@ details.recipe.inl[open]{flex:1 1 100%}
 .trip{margin:22px 0;padding-top:6px;border-top:2px solid var(--gold)}
 a.dl{color:var(--gold);text-decoration:underline dotted}
 .printmenu{display:none}
+.printshop-head{display:none}
 
 @media (max-width:520px){
   .qbar{grid-template-columns:78px 1fr 26px}
@@ -316,18 +318,36 @@ a.dl{color:var(--gold);text-decoration:underline dotted}
   .card .pic .emoji{width:130px;height:130px;font-size:4rem}
 }
 @media print{
-  @page{margin:16mm}
+  @page{size:A4 portrait;margin:12mm}
+  @page menu{size:A4 landscape;margin:8mm}
   body{background:#fff!important;color:#000}
   .doors,.reveal-intro,#view>.subtabs~.center{display:none!important}
-  .printmenu{display:block}
-  .printmenu h1{font-size:22pt;margin-bottom:10pt}
-  .pday{break-inside:avoid;page-break-inside:avoid;border:1px solid #999;border-radius:4px;padding:8pt 12pt;margin:0 0 10pt}
-  .pday h2{font-size:14pt;margin-bottom:4pt}
-  .pday p{margin:2pt 0;font-size:11pt}
-  .pday small{display:inline-block;min-width:70pt;color:#555}
+  .printmenu{display:grid;page:menu;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:3mm}
+  .printmenu h1{grid-column:1/-1;text-align:center;font-size:18pt;margin:0 0 1mm}
+  .pday{break-inside:avoid;page-break-inside:avoid;border:0.5pt solid #aaa;border-radius:2mm;padding:4mm 5mm;margin:0}
+  .pday h2{font-size:12pt;margin-bottom:2mm}
+  .pday p{display:grid;grid-template-columns:19mm minmax(0,1fr);column-gap:2mm;align-items:start;margin:1mm 0;font-size:8.5pt;line-height:1.2}
+  .pday small{color:#555;font-size:8pt}
+  .pextras{grid-column:1/-1;border-top:0.5pt solid #aaa;padding-top:2mm;font-size:8.5pt}
+  .printshop-head{display:block;margin:0 0 5mm}
+  .printshop-head h1{font-size:18pt}
+  .printshop-head h2{font:600 12pt var(--body);margin-top:1mm}
+  .printshop-head p{font-size:9pt;margin-top:1mm}
+  .shopping-list .trip{margin:5mm 0 0;padding-top:2mm;border-top:1pt solid #888;break-inside:auto;page-break-inside:auto}
+  .shopping-list .trip h3{font-size:11pt;break-after:avoid-page}
+  .shopping-list .trip>p{margin:1mm 0;font-size:8pt}
+  .shopping-list .aisle{color:#000;font-size:9pt;margin:3mm 0 1mm;padding-bottom:0.5mm;border-bottom:0.5pt solid #ccc;break-after:avoid-page}
+  .shopping-list .shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
+  .shopping-list .shop label{display:grid;grid-template-columns:12pt 34pt minmax(0,1fr);gap:3pt;align-items:start;break-inside:avoid;page-break-inside:avoid;padding:3pt 0;border-color:#ddd;color:#000;font-size:8.5pt;line-height:1.2}
+  .shopping-list .shop input{width:11pt;height:11pt;margin:0;accent-color:#222}
+  .shopping-list .shop .amt{min-width:0;font-weight:700}
+  .shopping-list .shop .from{display:none}
+  .shopping-list .shop label.done{opacity:1;text-decoration:none}
+  .shopping-list .shop .chip{padding:0;border:0;background:none;color:#000;font-size:7.5pt}
+  .shopping-list .panel{margin:2mm 0}
+  .shopping-list .panel h3{font-size:10pt}
+  .shopping-list .muted{color:#444}
   .trip,.aisle,.tl,details.panel,.group{break-inside:avoid;page-break-inside:avoid}
-  .aisle+.shop{break-before:avoid}
-  .shop label{break-inside:avoid;color:#000}
   .panel details[open]{break-inside:avoid}
   a.dl{color:#000;text-decoration:none}
 }
