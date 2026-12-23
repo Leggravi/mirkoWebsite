@@ -2,6 +2,8 @@
 // Auth-Modell: Teilnehmer melden sich nur mit Namen an (Header X-Name).
 // Admin: Header X-Admin muss dem Secret ADMIN_TOKEN entsprechen.
 
+import { generateVapid, sendPush, berlinNow } from './push.js';
+
 const CATEGORIES = ['nachtisch', 'mittag', 'suppen'];
 
 export default {
@@ -19,7 +21,97 @@ export default {
       return json({ error: 'Interner Fehler' }, 500, cors);
     }
   },
+
+  // Läuft alle 30 Minuten (Cron-Trigger): Erinnerungen und Push-Nachrichten
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runScheduled(env).catch((e) => console.error('scheduled', e)));
+  },
 };
+
+// ---------- Push-Benachrichtigungen ----------
+let pushReady = false;
+async function ensurePush(env) {
+  if (pushReady) return;
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS push_subs (endpoint TEXT PRIMARY KEY, participant_id INTEGER NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS push_reminders (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', sent INTEGER NOT NULL DEFAULT 0)`),
+  ]);
+  pushReady = true;
+}
+
+async function rawSetting(env, key) { const r = await env.DB.prepare('SELECT value FROM settings WHERE key = ?1').bind(key).first(); return r ? r.value : null; }
+
+async function getVapid(env) {
+  const v = safeParse(await rawSetting(env, 'vapid'), null);
+  if (v?.publicKey && v?.privateJwk) return v;
+  const nv = await generateVapid();
+  await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('vapid', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(nv)).run();
+  return nv;
+}
+
+// to: 'all' oder Liste von Teilnehmer-IDs
+async function pushTo(env, to, payload) {
+  await ensurePush(env);
+  const q = to === 'all'
+    ? 'SELECT endpoint, p256dh, auth FROM push_subs'
+    : `SELECT endpoint, p256dh, auth FROM push_subs WHERE participant_id IN (${to.map(() => '?').join(',') || 'NULL'})`;
+  const { results } = await (to === 'all' ? env.DB.prepare(q) : env.DB.prepare(q).bind(...to)).all();
+  const vapid = await getVapid(env);
+  let ok = 0, dead = 0;
+  for (const sub of results) {
+    try {
+      const st = await sendPush(sub, payload, vapid, 'mailto:noreply@example.com');
+      if (st === 404 || st === 410) { dead++; await env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?1').bind(sub.endpoint).run(); } else if (st < 300) ok++;
+    } catch (e) { console.error('push', e); }
+  }
+  return { sent: ok, removed: dead, total: results.length };
+}
+
+async function runScheduled(env) {
+  await ensurePush(env);
+  const now = berlinNow(), today = now.slice(0, 10), hm = now.slice(11, 16);
+  const nowMs = Date.parse(now + ':00Z');
+  const sent = safeParse(await rawSetting(env, 'push_sent'), {});
+  let changed = false;
+  const mark = (k) => { sent[k] = today; changed = true; };
+
+  // 1) Eigene Erinnerungen des Admins
+  const { results: rem } = await env.DB.prepare('SELECT id, at, title, body FROM push_reminders WHERE sent = 0 AND at <= ?1').bind(now.slice(0, 16)).all();
+  for (const r of rem) {
+    await env.DB.prepare('UPDATE push_reminders SET sent = 1 WHERE id = ?1').bind(r.id).run();
+    if (nowMs - Date.parse(r.at + ':00Z') < 12 * 3600 * 1000) await pushTo(env, 'all', { title: r.title, body: r.body, url: './' });
+  }
+
+  const settings = await getSettings(env);
+  // 2) Morgens: Was gibt es heute?
+  const menu = settings.final_menu;
+  if (menu && settings.phase === 'closed' && hm >= '08:00' && hm < '12:00' && !sent['morning-' + today]) {
+    const day = (menu.days || []).find((d) => d.date === today);
+    if (day) {
+      const ids = ['suppen', 'mittag', 'nachtisch', 'salat'].map((k) => day[k]).filter(Boolean);
+      const { results: ds } = ids.length ? await env.DB.prepare(`SELECT id, name, emoji, time_min FROM dishes WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all() : { results: [] };
+      const nm = Object.fromEntries(ds.map((d) => [d.id, d]));
+      const main = nm[day.mittag];
+      const label = (id) => (nm[id] ? `${nm[id].emoji} ${nm[id].name}` : '');
+      const body = ['suppen', 'mittag', 'nachtisch'].map((k) => label(day[k])).filter(Boolean).join(' · ') + (main?.time_min ? `. Kochzeit etwa ${main.time_min} Min.` : '');
+      mark('morning-' + today);
+      await pushTo(env, 'all', { title: `Heute: ${day.day}`, body: body || 'Heute wird gekocht.', url: './' });
+    }
+  }
+  // 3) Abstimmung endet bald: nur an alle, die noch nicht abgegeben haben
+  if (settings.phase === 'voting' && settings.deadline && !sent['deadline']) {
+    const ms = Date.parse(settings.deadline) - Date.now();
+    if (ms > 0 && ms < 24 * 3600 * 1000) {
+      const { results } = await env.DB.prepare('SELECT id FROM participants WHERE submitted = 0').all();
+      sent['deadline'] = today; changed = true;
+      await pushTo(env, results.map((r) => r.id), { title: 'Die Abstimmung endet bald', body: 'Du hast noch nicht abgegeben. Bitte bis morgen fertig bewerten.', url: './' });
+    }
+  }
+  if (changed) {
+    for (const k of Object.keys(sent)) if (k.startsWith('morning-') && sent[k] < today) delete sent[k];
+    await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('push_sent', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(sent)).run();
+  }
+}
 
 // Neue Tabellen (gemeinsamer Planer) legt der Worker beim ersten Zugriff selbst an.
 // CREATE TABLE IF NOT EXISTS ist rein additiv: bestehende Stimmen und Kommentare bleiben unberührt.
@@ -332,6 +424,58 @@ async function route(request, env) {
   }
 
   // ---------- Gemeinsamer Planer: Vorschläge, Favoriten, Kommentare ----------
+  // ---------- Push ----------
+  if (path === '/api/push/key' && method === 'GET') { await ensurePush(env); return json({ key: (await getVapid(env)).publicKey }); }
+  if (path === '/api/push/subscribe' && method === 'POST') {
+    await ensurePush(env);
+    const user = await requireUser(request, env);
+    const b = await body(request); const sub = b.subscription || {};
+    const ep = String(sub.endpoint || ''), p = String(sub.keys?.p256dh || ''), a = String(sub.keys?.auth || '');
+    if (!/^https:\/\//.test(ep) || ep.length > 600 || !p || !a) throw new HttpError(400, 'Abo ungültig');
+    await env.DB.prepare('INSERT INTO push_subs (endpoint, participant_id, p256dh, auth) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(endpoint) DO UPDATE SET participant_id = excluded.participant_id, p256dh = excluded.p256dh, auth = excluded.auth')
+      .bind(ep, user.id, p, a).run();
+    return json({ ok: true });
+  }
+  if (path === '/api/push/unsubscribe' && method === 'POST') {
+    await ensurePush(env);
+    await requireUser(request, env);
+    const b = await body(request);
+    await env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?1').bind(String(b.endpoint || '')).run();
+    return json({ ok: true });
+  }
+  if (path === '/api/admin/push' && method === 'GET') {
+    requireAdmin(request, env); await ensurePush(env);
+    const { results: subs } = await env.DB.prepare('SELECT p.name AS name, COUNT(*) AS n FROM push_subs s JOIN participants p ON p.id = s.participant_id GROUP BY p.name ORDER BY p.name').all();
+    const { results: reminders } = await env.DB.prepare('SELECT id, at, title, body, sent FROM push_reminders ORDER BY at').all();
+    return json({ subs, reminders });
+  }
+  if (path === '/api/admin/push' && method === 'POST') {
+    requireAdmin(request, env);
+    const b = await body(request);
+    const title = clean(b.title, 80), text = clean(b.body, 300);
+    if (!title) throw new HttpError(400, 'Titel fehlt');
+    let to = 'all';
+    if (b.only_open) { const { results } = await env.DB.prepare('SELECT id FROM participants WHERE submitted = 0').all(); to = results.map((r) => r.id); }
+    return json({ ok: true, ...(await pushTo(env, to, { title, body: text, url: './' })) });
+  }
+  if (path === '/api/admin/reminders' && method === 'POST') {
+    requireAdmin(request, env); await ensurePush(env);
+    const b = await body(request);
+    const items = (Array.isArray(b.items) ? b.items : [b]).slice(0, 40);
+    for (const it of items) {
+      const at = String(it.at || '');
+      if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(at)) throw new HttpError(400, 'Zeitpunkt ungültig');
+      const title = clean(it.title, 80); if (!title) throw new HttpError(400, 'Titel fehlt');
+      await env.DB.prepare('INSERT INTO push_reminders (at, title, body) VALUES (?1, ?2, ?3)').bind(at, title, clean(it.body, 300)).run();
+    }
+    return json({ ok: true, count: items.length });
+  }
+  if (path.startsWith('/api/admin/reminders/') && method === 'DELETE') {
+    requireAdmin(request, env); await ensurePush(env);
+    await env.DB.prepare('DELETE FROM push_reminders WHERE id = ?1').bind(Number(path.split('/').pop())).run();
+    return json({ ok: true });
+  }
+
   if (path === '/api/proposals' || path.startsWith('/api/proposals/') || path.startsWith('/api/proposal-comments')) {
     const user = await requireUser(request, env);
     const settings = await getSettings(env);
@@ -519,7 +663,10 @@ async function route(request, env) {
       const b = await body(request);
       if (!b.menu || typeof b.menu !== 'object') throw new HttpError(400, 'Menü fehlt');
       await setSetting(env, 'final_menu', sanitizeMenu(b.menu));
-      if (b.close) await setSetting(env, 'phase', 'closed');
+      if (b.close) {
+        await setSetting(env, 'phase', 'closed');
+        try { await pushTo(env, 'all', { title: 'Das Menü steht!', body: 'Mach die Türchen auf und schau, was es gibt.', url: './' }); } catch (e) { console.error(e); }
+      }
       return json({ ok: true });
     }
 

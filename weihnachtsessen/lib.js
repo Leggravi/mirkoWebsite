@@ -45,21 +45,40 @@ function toast(msg, err = false) {
 }
 
 // ---------- Schnee ----------
+// Läuft auch bei "Bewegung reduzieren" (auf Handys oft aktiv), lässt sich aber mit dem Schalter oben ausschalten.
+const SNOW = { on: store.get('we_snow', '1') !== '0' };
 (function snow() {
-  const c = $('#snow'); if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ctx = c.getContext('2d'); let w, h, flakes = [];
-  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; flakes = Array.from({ length: Math.min(90, Math.round(w / 14)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + .6, v: Math.random() * .7 + .25, d: Math.random() * Math.PI * 2 })); };
+  const c = $('#snow'); if (!c) return;
+  const ctx = c.getContext('2d'); let w, h, flakes = [], dpr = 1;
+  const mobile = matchMedia('(max-width: 640px)').matches;
+  const size = () => {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(mobile ? 60 : 120, Math.round(w / (mobile ? 7 : 12)));
+    flakes = Array.from({ length: n }, () => {
+      const z = Math.random();               // Tiefe: 0 fern, 1 nah
+      return { x: Math.random() * w, y: Math.random() * h, z, r: 0.8 + z * 2.6, v: 0.3 + z * 0.9, d: Math.random() * 6.28, sw: 0.2 + Math.random() * 0.5, big: z > 0.9 && Math.random() < 0.5 };
+    });
+  };
   size(); addEventListener('resize', size);
+  let t = 0;
   (function tick() {
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(255,255,255,.65)';
-    for (const f of flakes) {
-      f.y += f.v; f.d += .01; f.x += Math.sin(f.d) * .35;
-      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-    }
     requestAnimationFrame(tick);
+    ctx.clearRect(0, 0, w, h);
+    if (!SNOW.on || document.hidden) return;
+    t += 0.004; const gust = Math.sin(t) * 0.5 + Math.sin(t * 2.3) * 0.25;
+    for (const f of flakes) {
+      f.y += f.v; f.d += 0.012; f.x += Math.sin(f.d) * f.sw + gust * (0.3 + f.z);
+      if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+      if (f.x > w + 8) f.x = -8; if (f.x < -8) f.x = w + 8;
+      ctx.globalAlpha = 0.35 + f.z * 0.55;
+      if (f.big) { ctx.fillStyle = '#fff'; ctx.font = (10 + f.z * 8) + 'px sans-serif'; ctx.fillText('❄', f.x, f.y); }
+      else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
   })();
 })();
+function toggleSnow() { SNOW.on = !SNOW.on; store.set('we_snow', SNOW.on ? '1' : '0'); const b = $('[data-act=snow]'); if (b) { b.setAttribute('aria-pressed', SNOW.on); b.classList.toggle('off', !SNOW.on); } }
 
 // ---------- Konfetti ----------
 function confetti(n = 120, origin) {

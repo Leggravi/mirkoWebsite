@@ -129,7 +129,7 @@ console.log('Hinweis – vegetarian=true mit Fleischzutat (z. B. optional): ' + 
 // ---------- EXTRAS
 const UNITS = ['g', 'ml', 'Stk', 'EL', 'TL', 'Prise', 'Pck', 'Bund'];
 const AISLES = ['Obst & Gemüse', 'Fleisch & Fisch', 'Milch & Eier', 'Backwaren', 'Trockenwaren', 'Gewürze & Öle', 'Tiefkühl', 'Getränke', 'Sonstiges'];
-const KINDS = ['salat', 'beilage', 'drink', 'snack'];
+const KINDS = ['salat', 'beilage', 'drink', 'snack', 'vorspeise'];
 const E = PlanData.EXTRAS;
 ok(Array.isArray(E) && E.length >= 16, 'EXTRAS: mindestens 16 (gefunden ' + (E && E.length) + ')');
 const eIds = E.map((e) => e.id);

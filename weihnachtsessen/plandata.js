@@ -604,6 +604,42 @@ var PlanData = (function () {
       why: 'Zum Auftunken von Soße und Sauce – wenn das Gericht selbst keine Beilage zum Dippen hat.'
     },
     {
+      id: 'x-bruehe-einlage', name: 'Klare Brühe mit Flädle', emoji: '🍜', category: 'extra', kind: 'vorspeise',
+      blurb: 'Kräftige Rinderbrühe mit feinen Pfannkuchenstreifen. Leicht, wärmend und ein guter Start vor schweren Hauptgerichten.',
+      time_min: 25, difficulty: 1, vegetarian: false, colors: ['#c9953c', '#f1dd9b'],
+      ingredients: [ing('Rinderbrühe', 1500, 'ml', FL), ing('Eier', 2, 'Stk', MI), ing('Mehl', 100, 'g', TR), ing('Milch', 150, 'ml', MI), ing('Schnittlauch', 1, 'Bund', OG), ing('Muskat', 1, 'Prise', GE), ing('Butter', 1, 'EL', MI)],
+      steps: ['Aus Eiern, Mehl, Milch, Salz und Muskat einen dünnen Teig rühren und 10 Minuten quellen lassen.', 'In der Pfanne mit Butter dünne Pfannkuchen backen, auskühlen lassen und in feine Streifen schneiden.', 'Brühe erhitzen und abschmecken.', 'Flädle in Teller geben, Brühe darübergießen und mit Schnittlauch bestreuen.'],
+      fit: { weightMin: 4, weightMax: 5, needsNoFamilies: ['ei'] },
+      why: 'Eine klare, leichte Brühe macht Appetit und nimmt dem schweren Hauptgang nichts weg.'
+    },
+    {
+      id: 'x-bruschetta', name: 'Bruschetta mit Tomate und Basilikum', emoji: '🍅', category: 'extra', kind: 'vorspeise',
+      blurb: 'Geröstetes Baguette mit marinierten Tomaten, Knoblauch und frischem Basilikum.',
+      time_min: 20, difficulty: 1, vegetarian: true, colors: ['#c0392b', '#6b8e23'],
+      ingredients: [ing('Baguette', 1, 'Stk', BA), ing('Tomaten', 500, 'g', OG), ing('Knoblauch', 2, 'Stk', OG), ing('Basilikum', 1, 'Bund', OG), ing('Olivenöl', 4, 'EL', GE), ing('Balsamico', 1, 'EL', GE), ing('Salz', 1, 'Prise', GE), ing('Pfeffer', 1, 'Prise', GE)],
+      steps: ['Tomaten fein würfeln, mit Olivenöl, Balsamico, Salz, Pfeffer und gehacktem Basilikum mischen.', 'Baguette in Scheiben schneiden und im Ofen oder in der Pfanne rösten.', 'Mit einer Knoblauchzehe einreiben und die Tomatenmischung daraufgeben.'],
+      fit: { weightMin: 1, weightMax: 4, needsNoFamilies: ['tomate', 'pasta', 'teig', 'brot'] },
+      why: 'Frisch, säuerlich und schnell gemacht: eine leichte Vorspeise vor Gerichten ohne Tomate.'
+    },
+    {
+      id: 'x-lachs-crostini', name: 'Räucherlachs-Crostini mit Meerrettich', emoji: '🐟', category: 'extra', kind: 'vorspeise',
+      blurb: 'Knusprige Brotscheiben mit Meerrettich-Frischkäse, Räucherlachs und Dill.',
+      time_min: 20, difficulty: 1, vegetarian: false, colors: ['#e0845a', '#f3e2c7'],
+      ingredients: [ing('Baguette', 1, 'Stk', BA), ing('Räucherlachs', 200, 'g', FL), ing('Frischkäse', 150, 'g', MI), ing('Meerrettich (Glas)', 2, 'TL', SO), ing('Dill', 1, 'Bund', OG), ing('Zitrone', 1, 'Stk', OG), ing('Pfeffer', 1, 'Prise', GE)],
+      steps: ['Baguette in dünne Scheiben schneiden und knusprig rösten.', 'Frischkäse mit Meerrettich, etwas Zitronensaft und Pfeffer verrühren.', 'Auf die Brotscheiben streichen, Lachs darauflegen und mit Dill garnieren.'],
+      fit: { weightMin: 3, weightMax: 5, needsNoFamilies: ['fisch', 'kaese'], proteins: ['schwein', 'rind', 'gefluegel', 'wild'] },
+      why: 'Ein feiner Auftakt für Festtage, klein genug, um den Hauptgang nicht zu belasten.'
+    },
+    {
+      id: 'x-ziegenkaese-crostini', name: 'Ziegenkäse-Crostini mit Honig und Walnuss', emoji: '🧀', category: 'extra', kind: 'vorspeise',
+      blurb: 'Warm überbackener Ziegenkäse auf Brot, dazu Honig, Walnüsse und etwas Thymian.',
+      time_min: 15, difficulty: 1, vegetarian: true, colors: ['#d9a441', '#f3e9d2'],
+      ingredients: [ing('Baguette', 1, 'Stk', BA), ing('Ziegenfrischkäse', 200, 'g', MI), ing('Honig', 3, 'EL', SO), ing('Walnüsse', 50, 'g', TR), ing('Thymian', 1, 'Bund', OG)],
+      steps: ['Baguette in Scheiben schneiden und mit Ziegenkäse belegen.', 'Im Ofen bei 200 Grad etwa 6 Minuten überbacken.', 'Mit Honig beträufeln, gehackte Walnüsse und Thymian darüberstreuen.'],
+      fit: { weightMin: 1, weightMax: 4, needsNoFamilies: ['kaese', 'sahne'] },
+      why: 'Warm, süß-herzhaft und vegetarisch: passt vor schlichte Hauptgerichte ohne Käse.'
+    },
+    {
       id: 'x-kinderpunsch', name: 'Kinderpunsch (alkoholfrei)', emoji: '🍹', category: 'extra', kind: 'drink',
       blurb: 'Heißer Fruchtpunsch aus Saft, Tee und Gewürzen, auf Wunsch mit Schuss für Erwachsene.',
       time_min: 20, difficulty: 1, vegetarian: true, colors: ['#a93226', '#f0b27a'],

@@ -36,3 +36,22 @@ Admin-Bereich, Einstellungen: Erster Tag `24.12.`, letzter Tag `01.01.` oder Kno
 
 ## Hinweis zum Passwort
 Das Admin-Passwort stand im Chat. Wenn du es ändern willst: im Ordner `worker` `npx wrangler secret put ADMIN_TOKEN`.
+
+
+---
+# Update 2 (Planer-Alternativen, Push, Schnee)
+
+Ablauf wie oben: Sicherung, alle Dateien aus dem Paket ins Repo (Ordner `weihnachtsessen/`) hochladen und überschreiben, dann im Ordner `worker` `npx wrangler deploy`. Die Datenbank bleibt unverändert, neue Tabellen legt der Server selbst an. Neu zum Hochladen: `ui-push.js`, `sw.js`, `manifest.webmanifest` und der Ordner `icons/`.
+
+## Neu
+- **Schnee** läuft jetzt auch auf Handys mit „Bewegung reduzieren“. Oben der Schalter ❄ zum Ausschalten. Dazu eine Lichterkette.
+- **Planer**: Unbeliebte Gerichte (Ø unter 0 oder viele Dagegen-Stimmen, z. B. die Maissuppe) kommen nur noch im Notfall in den Plan. An Tagen ohne passende Suppe gibt es Vorspeisen als Alternative (Brühe mit Flädle, Bruschetta, Lachs-Crostini, Ziegenkäse-Crostini).
+- **Alternativen**: Unter jedem Feld „Alternativen“. Zeigt mehrere Optionen mit Bewertung (wie viel besser oder schlechter der Plan wird), Pro und Contra und was dafür verschoben wird. „Nehmen“ übernimmt sie.
+- **Noch nicht berücksichtigt**: Liste mit Wünschen, die nicht klappen, unbeliebten Gerichten, Wiederholungen, zu schweren Tagen, Haltbarkeit und beliebten Gerichten, die fehlen.
+- **Push-Benachrichtigungen** (🔔 oben, pro Gerät): „Das Menü steht“ beim Veröffentlichen, morgens 8 Uhr „Heute gibt es …“, Erinnerung an alle, die vor Ende der Abstimmung noch nicht abgegeben haben. Im Admin-Bereich: Nachricht sofort senden, Erinnerungen zu einer Uhrzeit anlegen und per Knopf Einkaufs-Erinnerungen aus dem Plan erzeugen.
+
+## Push einrichten
+1. `npx wrangler deploy` registriert den Zeitplan (alle 30 Minuten) automatisch, `wrangler.toml` enthält ihn schon. Schlüssel erzeugt der Server selbst, du musst nichts eintragen.
+2. **Android/PC**: Seite öffnen, 🔔 antippen, erlauben.
+3. **iPhone/iPad**: In Safari Teilen, „Zum Home-Bildschirm“, die Seite von dort öffnen, dann 🔔 antippen. Geht erst ab iOS 16.4.
+4. Jede Person muss das auf ihrem Gerät selbst einschalten.

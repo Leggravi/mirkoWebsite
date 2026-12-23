@@ -60,9 +60,10 @@ function renderShell() {
   if (isClosed() && !hasMenu() && !['overview', 'planer', 'archive', 'admin'].includes(S.tab)) S.tab = 'overview';
   const fresh = todo().length;
   $('#app').innerHTML = `
+    <div class="lights" aria-hidden="true">${Array.from({ length: 22 }, (_, j) => `<i style="--c:${['#c23b4a', '#d9a441', '#3f8a63', '#e8e2d0'][j % 4]};--d:${((j * 0.53) % 3.2).toFixed(2)}s"></i>`).join('')}</div>
     <header class="top">
       <div class="brand">🍲 <span>${esc(S.settings.title)}</span></div>
-      <div class="who"><span>${esc(S.me.name)}</span><button data-act="switch">👥 Wechseln</button><button data-act="help" aria-label="Anleitung">?</button></div>
+      <div class="who"><span>${esc(S.me.name)}</span><button class="snowb ${SNOW.on ? '' : 'off'}" data-act="snow" aria-label="Schneefall an oder aus" aria-pressed="${SNOW.on}">❄</button><button class="snowb off" data-act="push" aria-label="Benachrichtigungen" title="Benachrichtigungen">🔔</button><button data-act="switch">👥 Wechseln</button><button data-act="help" aria-label="Anleitung">?</button></div>
     </header>
     <div class="countdown">${esc(countdown())}</div>
     <nav class="tabs" aria-label="Bereiche">${tabs().map(([k, l]) =>
@@ -70,6 +71,7 @@ function renderShell() {
     <main id="view"></main>
     ${S.me.admin ? '' : '<footer class="foot noprint"><button data-act="tab" data-id="admin">Admin-Bereich</button></footer>'}`;
   renderView();
+  if (typeof pushButtonState === 'function') pushButtonState();
 }
 
 function setTab(t) { S.tab = t; renderShell(); scrollTo({ top: 0 }); }
@@ -302,6 +304,7 @@ async function viewAdmin() {
   const st = S.settings; const sm = Object.fromEntries(ov.stats.map((s) => [s.id, s]));
   S.overviewAt = Date.now();
   try { S.adminProps = (await api('/api/proposals')).proposals; } catch { S.adminProps = []; }
+  try { S.pushInfo = await api('/api/admin/push'); } catch { S.pushInfo = { subs: [], reminders: [] }; }
   if (!S.ed || S.ed.target !== 'admin') edStart({ menu: st.final_menu || null, target: 'admin' });
   const opts = (cat, sel) => `<option value="">(nichts)</option>` + S.dishes.filter((d) => d.category === cat).sort((a, b) => (sm[b.id]?.total ?? 0) - (sm[a.id]?.total ?? 0))
     .map((d) => `<option value="${esc(d.id)}" ${d.id === sel ? 'selected' : ''}>${esc(d.emoji)} ${esc(d.name)} (${sm[d.id]?.total ?? 0})</option>`).join('');
@@ -312,6 +315,8 @@ async function viewAdmin() {
     <div class="row" style="margin-top:8px">${isClosed()
       ? `<button class="btn ghost" data-act="phase" data-id="voting">Abstimmung wieder öffnen</button>`
       : `<button class="btn berry" data-act="phase" data-id="closed">Abstimmung beenden</button>`}</div></div>
+
+  ${adminPushPanel()}
 
   ${adminMenuPanel(S.adminProps)}
 
@@ -373,6 +378,7 @@ document.addEventListener('click', async (e) => {
   const list = order();
   switch (act) {
     case 'tab': return setTab(id);
+    case 'snow': return toggleSnow();
     case 'switch': return openSwitcher();
     case 'help': return openHelp();
     case 'ovmode': S.ovMode = id; return renderView();

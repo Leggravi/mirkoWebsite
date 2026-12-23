@@ -12,7 +12,7 @@ INSERT INTO "participants" ("id","name","submitted","submitted_at","created_at")
 INSERT INTO "participants" ("id","name","submitted","submitted_at","created_at") VALUES(4,'Matthias',1,'2026-12-18 17:17:47','2026-12-18 17:12:47');
 INSERT INTO "participants" ("id","name","submitted","submitted_at","created_at") VALUES(6,'Mama',1,'2026-12-18 19:46:09','2026-12-18 19:40:20');
 INSERT INTO "participants" ("id","name","submitted","submitted_at","created_at") VALUES(7,'Thimo',1,'2026-12-19 08:24:29','2026-12-19 08:21:39');
-INSERT INTO "participants" ("id","name","submitted","submitted_at","created_at") VALUES(8,'Talita',0,NULL,'2026-12-19 09:17:15');
+INSERT INTO "participants" ("id","name","submitted","submitted_at","created_at") VALUES(10,'Papa',0,NULL,'2026-12-21 21:30:52');
 CREATE TABLE dishes (
   id            TEXT PRIMARY KEY,
   name          TEXT NOT NULL,
@@ -380,6 +380,7 @@ INSERT INTO "votes" ("participant_id","dish_id","score","day","updated_at") VALU
 INSERT INTO "votes" ("participant_id","dish_id","score","day","updated_at") VALUES(7,'spekulatius-dessert',3,NULL,'2026-12-19 08:24:21');
 INSERT INTO "votes" ("participant_id","dish_id","score","day","updated_at") VALUES(7,'zimtschnecken',2,NULL,'2026-12-19 08:24:24');
 INSERT INTO "votes" ("participant_id","dish_id","score","day","updated_at") VALUES(7,'waffeln',3,NULL,'2026-12-19 08:24:26');
+INSERT INTO "votes" ("participant_id","dish_id","score","day","updated_at") VALUES(10,'ente-rotkohl-kloesse',-2,NULL,'2026-12-21 21:31:04');
 CREATE TABLE comments (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   dish_id        TEXT NOT NULL REFERENCES dishes(id) ON DELETE CASCADE,
@@ -389,6 +390,7 @@ CREATE TABLE comments (
   created_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
 INSERT INTO "comments" ("id","dish_id","participant_id","text","edited_at","created_at") VALUES(1,'kartoffelsalat-wuerstchen',3,'Bitte mit Nürnbergern',NULL,'2026-12-19 09:23:57');
+INSERT INTO "comments" ("id","dish_id","participant_id","text","edited_at","created_at") VALUES(2,'laugenstangen',4,'was ist an TK so cool?',NULL,'2026-12-21 21:32:25');
 CREATE TABLE settings (
   key   TEXT PRIMARY KEY,
   value TEXT NOT NULL
@@ -396,9 +398,10 @@ CREATE TABLE settings (
 INSERT INTO "settings" ("key","value") VALUES('phase','voting');
 INSERT INTO "settings" ("key","value") VALUES('title','Weihnachtsessen 2026');
 INSERT INTO "settings" ("key","value") VALUES('persons','6');
-INSERT INTO "settings" ("key","value") VALUES('days','["24. Dez","25. Dez","26. Dez","27. Dez","28. Dez","29. Dez","30. Dez"]');
+INSERT INTO "settings" ("key","value") VALUES('days','["24. Dez","25. Dez","26. Dez","27. Dez","28. Dez","29. Dez","30. Dez","31. Dez","1. Jan"]');
 INSERT INTO "settings" ("key","value") VALUES('deadline','');
 INSERT INTO "settings" ("key","value") VALUES('final_menu','{"days":[{"day":"24. Dez","mittag":"bratwuerste-kartoffelbrei","suppen":"tomate-mozzarella","nachtisch":"spekulatius-dessert"},{"day":"25. Dez","mittag":"laugenstangen","suppen":"kartoffelsuppe","nachtisch":"kaiserschmarrn"},{"day":"26. Dez","mittag":"spiegeleier","suppen":"kuerbissuppe","nachtisch":"obstsalat"},{"day":"27. Dez","mittag":"kartoffelsalat-wuerstchen","suppen":"blaetterteigschnecken","nachtisch":"schokofondue"},{"day":"28. Dez","mittag":"kaesespaetzle","suppen":"maissuppe","nachtisch":"waffeln"},{"day":"29. Dez","mittag":"nudelsalat","suppen":null,"nachtisch":"zimtschnecken"},{"day":"30. Dez","mittag":"kroketten-rotkohl","suppen":null,"nachtisch":"vanilleeis-himbeeren"}],"extras":["bratapfel","mousse-chocolat"],"persons":6}');
+INSERT INTO "settings" ("key","value") VALUES('day_dates','["2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"]');
 CREATE TABLE archive (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   title      TEXT NOT NULL,
@@ -406,8 +409,24 @@ CREATE TABLE archive (
   data       TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE proposals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, author_id INTEGER NOT NULL, title TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '', menu TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')));
+INSERT INTO "proposals" ("id","author_id","title","note","menu","created_at","updated_at") VALUES(3,1,'Ganz gut durchgemischt (Variante)','Für jeden was dabei und die KI denkt sich natürlich immer was!','{"days":[{"day":"24. Dez","date":"2026-12-24","suppen":"kuerbissuppe","mittag":"kaesespaetzle","nachtisch":"vanilleeis-himbeeren","salat":"x-gurken-dill-salat","locks":["mittag","salat","suppen","nachtisch"],"reasons":["Herzhaftes vegetarisches Wohlfühlessen – ein frischer Salat gehört dazu..","Kürbissuppe passt als Vorspeise zu Käsespätzle.","Vanilleeis + heiße Himbeeren ist leicht und frisch nach einem schweren Hauptgang.","Gurken-Dill-Salat: Kühle, frische Gurke bringt Leichtigkeit zu panierten und deftigen Gerichten.."]},{"day":"25. Dez","date":"2026-12-25","suppen":null,"mittag":"lasagne","nachtisch":"creme-brulee","salat":"x-brot-kraeuterbutter","locks":["nachtisch"],"reasons":["Lässt sich einen Tag vorher schichten und wird am Festtag nur noch gebacken. (Weihnachten).","Brot-Körbchen mit Kräuterbutter: Zum Auftunken von Soße und Sauce – wenn das Gericht selbst keine Beilage zum Dippen hat.."]},{"day":"26. Dez","date":"2026-12-26","suppen":"tomate-mozzarella","mittag":"kroketten-rotkohl","nachtisch":"waffeln","salat":null,"locks":["mittag"],"reasons":["Fleischloser, unkomplizierter Tag mit winterlichem Rotkohl..","Fleischfrei nach Lasagne: sorgt für Ausgleich.","Läden sind zu (letzter Einkauf 2 Tage vorher): Zutaten halten bis dahin.","Tomate Mozzarella passt als Vorspeise zu Kroketten + Rotkohl (+ Buttergemüse)."]},{"day":"27. Dez","date":"2026-12-27","suppen":"kartoffelsuppe","mittag":"laugenstangen","nachtisch":"spekulatius-dessert","salat":null,"locks":["suppen"],"reasons":["Platz 2 der Hauptgerichte (+10 Punkte).","Fast ohne Kochen – ideal als Verschnaufpause nach schweren Festtagen..","Läden sind zu (letzter Einkauf 3 Tage vorher): Zutaten halten bis dahin.","Kartoffelsuppe mit Würstchen passt als Vorspeise zu TK-Laugenstangen mit Aufstrichen.","Das Hauptgericht ist leicht, daher darf der Nachtisch (Spekulatius-Dessert) üppiger sein."]},{"day":"28. Dez","date":"2026-12-28","suppen":null,"mittag":"cordon-bleu","nachtisch":"obstsalat","salat":"x-krautsalat","locks":["mittag"],"reasons":["Gefüllt und knusprig – etwas Besonderes, aber ohne langen Ofenbetrieb..","Obstsalat ist leicht und frisch nach einem schweren Hauptgang.","Krautsalat (Coleslaw): Die kühle, knackige Frische passt perfekt zu Burger, Würstchen und Paniertem – und lässt sich vorbereiten.."]},{"day":"29. Dez","date":"2026-12-29","suppen":null,"mittag":"pommes-schnitzel","nachtisch":"joghurt-honig-nuesse","salat":"x-chicoree-orangen-salat","locks":["mittag"],"reasons":["Beliebter Wunsch-Klassiker, der auch Kindern und Mäkelessern gefällt..","Joghurt mit Honig und Nüssen ist leicht und frisch nach einem schweren Hauptgang.","Chicorée-Orangen-Salat: Bittere und fruchtige Noten wirken wie ein Gegengewicht zu fettigem Braten.."]},{"day":"30. Dez","date":"2026-12-30","suppen":"maissuppe","mittag":"spiegeleier","nachtisch":"zimtschnecken","salat":null,"locks":[],"reasons":["Platz 3 der Hauptgerichte (+10 Punkte).","Schnell, leicht und genau richtig für einen ruhigen Tag zwischen den Festessen..","Fleischfrei nach Pommes mit Schnitzel: sorgt für Ausgleich.","Maissuppe passt als Vorspeise zu (Spiegel-)Eier.","Das Hauptgericht ist leicht, daher darf der Nachtisch (Zimtschnecken) üppiger sein."]},{"day":"31. Dez","date":"2026-12-31","suppen":null,"mittag":"raclette","nachtisch":"schokofondue","salat":"x-waldorfsalat","locks":["nachtisch"],"reasons":["1 von 1 Wünschen für Raclette fielen auf diesen Tag.","Mitmach-Essen, wenig Küchenstress am Abend und alle sitzen lange gemütlich zusammen. (Silvester).","Waldorfsalat: Süß-säuerlich und cremig – ein klassischer Partner für Fleischgerichte und Käse.."]},{"day":"1. Jan","date":"2027-01-01","suppen":"blaetterteigschnecken","mittag":"bratwuerste-kartoffelbrei","nachtisch":"mousse-chocolat","salat":"x-feldsalat-birne-walnuss","locks":["nachtisch"],"reasons":["Platz 1 der Hauptgerichte (+12 Punkte).","Schnelles Hausmannsessen mit wenig Aufwand für einen entspannten Abend. (Neujahr).","Blätterteigschnecken als Fingerfood zum Start.","Feldsalat mit Birne und Walnüssen: Frische Säure und knackige Nüsse schneiden die Fettigkeit eines schweren Hauptgerichts.."]}],"extras":["bowle","plaetzchen","x-kinderpunsch","x-heisse-schokolade"],"persons":6,"notes":["5 von 9 Tagen haben eine Vorspeise. Es gibt nur 5 Suppen und Vorspeisen zur Auswahl, sie sind auf Tage mit schweren Hauptgerichten verteilt.","4 von 9 Hauptgerichten sind fleischfrei, keine zwei gleichen Fleischsorten hintereinander, wo es sich vermeiden ließ.","Gut bewertet, aber nicht im Plan: Kaiserschmarrn, Kartoffelsalat mit Würstchen, Bratäpfel mit Vanillesoße, Nudelsalat.","An 26. Dez, 27. Dez sind die Läden länger zu. Die Einkaufsliste plant dafür eigene Einkaufstage ein."],"origin":"fork:2","quality":{"score":66,"appeal":69,"wish":50,"variety":71,"meatless":4,"days":9}}','2026-12-20 15:39:24','2026-12-20 15:39:24');
+CREATE TABLE proposal_likes (
+      proposal_id INTEGER NOT NULL, participant_id INTEGER NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (proposal_id, participant_id));
+INSERT INTO "proposal_likes" ("proposal_id","participant_id","created_at") VALUES(3,1,'2026-12-20 15:39:27');
+INSERT INTO "proposal_likes" ("proposal_id","participant_id","created_at") VALUES(3,2,'2026-12-21 15:21:24');
+CREATE TABLE proposal_comments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, proposal_id INTEGER NOT NULL, participant_id INTEGER NOT NULL,
+      text TEXT NOT NULL, edited_at TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+INSERT INTO "proposal_comments" ("id","proposal_id","participant_id","text","edited_at","created_at") VALUES(1,3,1,'Warum ist die schöne Schneeanimation weg?',NULL,'2026-12-20 15:51:52');
 DELETE FROM sqlite_sequence;
-INSERT INTO "sqlite_sequence" ("name","seq") VALUES('participants',8);
-INSERT INTO "sqlite_sequence" ("name","seq") VALUES('comments',1);
+INSERT INTO "sqlite_sequence" ("name","seq") VALUES('participants',10);
+INSERT INTO "sqlite_sequence" ("name","seq") VALUES('comments',2);
+INSERT INTO "sqlite_sequence" ("name","seq") VALUES('proposals',3);
+INSERT INTO "sqlite_sequence" ("name","seq") VALUES('proposal_comments',1);
 CREATE INDEX idx_votes_dish ON votes(dish_id);
 CREATE INDEX idx_comments_dish ON comments(dish_id);

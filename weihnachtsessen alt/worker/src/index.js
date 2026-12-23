@@ -21,6 +21,26 @@ export default {
   },
 };
 
+// Neue Tabellen (gemeinsamer Planer) legt der Worker beim ersten Zugriff selbst an.
+// CREATE TABLE IF NOT EXISTS ist rein additiv: bestehende Stimmen und Kommentare bleiben unberührt.
+let schemaReady = false;
+async function ensureSchema(env) {
+  if (schemaReady) return;
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS proposals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, author_id INTEGER NOT NULL, title TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '', menu TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS proposal_likes (
+      proposal_id INTEGER NOT NULL, participant_id INTEGER NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (proposal_id, participant_id))`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS proposal_comments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, proposal_id INTEGER NOT NULL, participant_id INTEGER NOT NULL,
+      text TEXT NOT NULL, edited_at TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
+  ]);
+  schemaReady = true;
+}
+
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -48,6 +68,32 @@ async function body(request) {
 }
 
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+
+// Prüft und bereinigt einen Menüplan (Vorschlag oder veröffentlichtes Menü). Alte Formate bleiben lesbar.
+function sanitizeMenu(m) {
+  if (!m || typeof m !== 'object' || !Array.isArray(m.days)) throw new HttpError(400, 'Plan ungültig');
+  const id = (v) => (v ? clean(v, 80) : null);
+  const SLOTS = ['suppen', 'mittag', 'nachtisch', 'salat'];
+  const out = {
+    days: m.days.slice(0, 21).map((d) => ({
+      day: clean(d?.day, 20),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(d?.date || '') ? d.date : null,
+      suppen: id(d?.suppen), mittag: id(d?.mittag), nachtisch: id(d?.nachtisch), salat: id(d?.salat),
+      locks: Array.isArray(d?.locks) ? d.locks.filter((x) => SLOTS.includes(x)) : [],
+      reasons: Array.isArray(d?.reasons) ? d.reasons.slice(0, 8).map((r) => clean(r, 220)) : [],
+    })),
+    extras: Array.isArray(m.extras) ? m.extras.slice(0, 12).map(id).filter(Boolean) : [],
+    persons: Math.min(50, Math.max(1, Number(m.persons) || 6)),
+    notes: Array.isArray(m.notes) ? m.notes.slice(0, 14).map((r) => clean(r, 260)) : [],
+    origin: clean(m.origin, 80),
+  };
+  if (m.quality && typeof m.quality === 'object') {
+    out.quality = {};
+    for (const k of ['score', 'appeal', 'wish', 'variety', 'meatless', 'days']) if (Number.isFinite(Number(m.quality[k]))) out.quality[k] = Number(m.quality[k]);
+  }
+  if (JSON.stringify(out).length > 60000) throw new HttpError(400, 'Plan zu groß');
+  return out;
+}
 
 function isAdmin(request, env) {
   const t = request.headers.get('X-Admin');
@@ -87,6 +133,8 @@ async function getSettings(env) {
     title: s.title || 'Weihnachtsessen',
     persons: Number(s.persons) || 6,
     days: safeParse(s.days, ['24. Dez', '25. Dez', '26. Dez', '27. Dez', '28. Dez', '29. Dez', '30. Dez', '31. Dez', '1. Jan']),
+    // Optional: ISO-Datum je Tag (gleiche Reihenfolge wie days). Fehlt bei älteren Ständen.
+    day_dates: s.day_dates ? safeParse(s.day_dates, null) : null,
     deadline: s.deadline || '',
     final_menu: s.final_menu ? safeParse(s.final_menu, null) : null,
   };
@@ -283,6 +331,115 @@ async function route(request, env) {
     return json({ ok: true });
   }
 
+  // ---------- Gemeinsamer Planer: Vorschläge, Favoriten, Kommentare ----------
+  if (path === '/api/proposals' || path.startsWith('/api/proposals/') || path.startsWith('/api/proposal-comments')) {
+    const user = await requireUser(request, env);
+    const settings = await getSettings(env);
+    if (!(admin || user.submitted || settings.phase === 'closed')) throw new HttpError(403, 'Der Planer ist erst nach deiner Abgabe offen');
+    await ensureSchema(env);
+    const locked = settings.phase === 'closed' && !!settings.final_menu;
+    const parts = path.split('/'); // ['', 'api', 'proposals', id, 'like']
+
+    if (parts[2] === 'proposals') {
+      if (parts.length === 3 && method === 'GET') {
+        const { results } = await env.DB.prepare(
+          `SELECT p.id, p.title, p.note, p.menu, p.created_at, p.updated_at, p.author_id, a.name AS author,
+                  (SELECT COUNT(*) FROM proposal_comments c WHERE c.proposal_id = p.id) AS comment_count
+           FROM proposals p LEFT JOIN participants a ON a.id = p.author_id ORDER BY p.id`
+        ).all();
+        const likes = (await env.DB.prepare(
+          'SELECT l.proposal_id AS pid, pa.name FROM proposal_likes l JOIN participants pa ON pa.id = l.participant_id ORDER BY l.created_at'
+        ).all()).results;
+        const likedBy = {};
+        for (const l of likes) (likedBy[l.pid] ||= []).push(l.name);
+        return json({
+          locked,
+          proposals: results.map((r) => ({
+            id: r.id, title: r.title, note: r.note, author: r.author || '(gelöscht)', mine: r.author_id === user.id,
+            created_at: r.created_at, updated_at: r.updated_at, menu: safeParse(r.menu, null),
+            liked_by: likedBy[r.id] || [], liked: (likedBy[r.id] || []).includes(user.name), comment_count: r.comment_count,
+          })),
+        });
+      }
+
+      if (parts.length === 3 && method === 'POST') {
+        if (locked) throw new HttpError(409, 'Das Menü ist schon veröffentlicht');
+        const b = await body(request);
+        const menu = sanitizeMenu(b.menu);
+        const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM proposals WHERE author_id = ?1').bind(user.id).first();
+        if (cnt.n >= 8 && !admin) throw new HttpError(429, 'Maximal 8 Vorschläge pro Person. Ändere oder lösche einen alten.');
+        const title = clean(b.title, 60) || `Vorschlag von ${user.name}`;
+        const r = await env.DB.prepare('INSERT INTO proposals (author_id, title, note, menu) VALUES (?1, ?2, ?3, ?4)')
+          .bind(user.id, title, clean(b.note, 400), JSON.stringify(menu)).run();
+        return json({ ok: true, id: r.meta?.last_row_id });
+      }
+
+      const pid = Number(parts[3]);
+      const prop = Number.isInteger(pid) ? await env.DB.prepare('SELECT id, author_id FROM proposals WHERE id = ?1').bind(pid).first() : null;
+      if (!prop) throw new HttpError(404, 'Vorschlag nicht gefunden');
+
+      if (parts[4] === 'like' && method === 'POST') {
+        if (locked) throw new HttpError(409, 'Das Menü ist schon veröffentlicht');
+        const ex = await env.DB.prepare('SELECT 1 AS x FROM proposal_likes WHERE proposal_id = ?1 AND participant_id = ?2').bind(pid, user.id).first();
+        if (ex) await env.DB.prepare('DELETE FROM proposal_likes WHERE proposal_id = ?1 AND participant_id = ?2').bind(pid, user.id).run();
+        else await env.DB.prepare('INSERT OR IGNORE INTO proposal_likes (proposal_id, participant_id) VALUES (?1, ?2)').bind(pid, user.id).run();
+        return json({ ok: true, liked: !ex });
+      }
+
+      if (parts.length === 4 && (method === 'PUT' || method === 'DELETE')) {
+        if (prop.author_id !== user.id && !admin) throw new HttpError(403, 'Nur die Autorin oder der Autor darf das ändern');
+        if (method === 'DELETE') {
+          await env.DB.batch([
+            env.DB.prepare('DELETE FROM proposal_likes WHERE proposal_id = ?1').bind(pid),
+            env.DB.prepare('DELETE FROM proposal_comments WHERE proposal_id = ?1').bind(pid),
+            env.DB.prepare('DELETE FROM proposals WHERE id = ?1').bind(pid),
+          ]);
+          return json({ ok: true });
+        }
+        if (locked) throw new HttpError(409, 'Das Menü ist schon veröffentlicht');
+        const b = await body(request);
+        const menu = sanitizeMenu(b.menu);
+        await env.DB.prepare("UPDATE proposals SET title = ?1, note = ?2, menu = ?3, updated_at = datetime('now') WHERE id = ?4")
+          .bind(clean(b.title, 60) || 'Vorschlag', clean(b.note, 400), JSON.stringify(menu), pid).run();
+        return json({ ok: true });
+      }
+    }
+
+    if (parts[2] === 'proposal-comments') {
+      if (parts.length === 3 && method === 'GET') {
+        const pid = Number(url.searchParams.get('proposal_id'));
+        const { results } = await env.DB.prepare(
+          `SELECT c.id, c.text, c.created_at, c.edited_at, p.name FROM proposal_comments c
+           JOIN participants p ON p.id = c.participant_id WHERE c.proposal_id = ?1 ORDER BY c.id`
+        ).bind(pid).all();
+        return json({ comments: results });
+      }
+      if (parts.length === 3 && method === 'POST') {
+        const { proposal_id, text } = await body(request);
+        const t = clean(text, 500);
+        if (!t) throw new HttpError(400, 'Kommentar ist leer');
+        const ex = await env.DB.prepare('SELECT id FROM proposals WHERE id = ?1').bind(Number(proposal_id)).first();
+        if (!ex) throw new HttpError(404, 'Vorschlag nicht gefunden');
+        await env.DB.prepare('INSERT INTO proposal_comments (proposal_id, participant_id, text) VALUES (?1, ?2, ?3)').bind(ex.id, user.id, t).run();
+        return json({ ok: true });
+      }
+      if (parts.length === 4 && (method === 'PUT' || method === 'DELETE')) {
+        const cid = Number(parts[3]);
+        const c = await env.DB.prepare('SELECT participant_id FROM proposal_comments WHERE id = ?1').bind(cid).first();
+        if (!c) throw new HttpError(404, 'Nicht gefunden');
+        if (c.participant_id !== user.id && !admin) throw new HttpError(403, 'Nicht erlaubt');
+        if (method === 'DELETE') {
+          await env.DB.prepare('DELETE FROM proposal_comments WHERE id = ?1').bind(cid).run();
+        } else {
+          const t = clean((await body(request)).text, 500);
+          if (!t) throw new HttpError(400, 'Kommentar ist leer');
+          await env.DB.prepare("UPDATE proposal_comments SET text = ?1, edited_at = datetime('now') WHERE id = ?2").bind(t, cid).run();
+        }
+        return json({ ok: true });
+      }
+    }
+  }
+
   // ---------- Überblick (erst nach Abgabe, Admin immer) ----------
   if (path === '/api/overview' && method === 'GET') {
     const user = await getUser(request, env);
@@ -298,19 +455,17 @@ async function route(request, env) {
        WHERE d.hidden = 0 GROUP BY d.id`
     ).all();
     const { results: dayRows } = await env.DB.prepare(
-      `SELECT dish_id, day, COUNT(*) AS n FROM votes WHERE day IS NOT NULL AND score > 0 GROUP BY dish_id, day`
+      // Wunschtage zählen immer, unabhängig vom Punktwert
+      `SELECT dish_id, day, COUNT(*) AS n FROM votes WHERE day IS NOT NULL GROUP BY dish_id, day`
     ).all();
     const days = {};
     for (const r of dayRows) (days[r.dish_id] ||= {})[r.day] = r.n;
     const { results: people } = await env.DB.prepare('SELECT id, name, submitted FROM participants ORDER BY name').all();
 
-    let votesByName = null;
-    if (admin || settings.phase === 'closed') {
-      const { results: vr } = await env.DB.prepare(
-        `SELECT p.name, v.dish_id, v.score, v.day FROM votes v JOIN participants p ON p.id = v.participant_id`
-      ).all();
-      votesByName = vr;
-    }
+    // Wer den Überblick sehen darf (nach eigener Abgabe), sieht auch, wer wie abgestimmt hat.
+    const { results: votesByName } = await env.DB.prepare(
+      `SELECT p.name, v.dish_id, v.score, v.day FROM votes v JOIN participants p ON p.id = v.participant_id`
+    ).all();
     return json({
       stats: agg.map(a => ({ ...a, avg: a.n ? a.total / a.n : 0, days: days[a.id] || {} })),
       people: people.map(p => ({ name: p.name, submitted: !!p.submitted })),
@@ -346,7 +501,16 @@ async function route(request, env) {
       }
       if (b.title !== undefined) await setSetting(env, 'title', clean(b.title, 80));
       if (b.persons !== undefined) await setSetting(env, 'persons', String(Math.min(50, Math.max(1, Number(b.persons) || 6))));
-      if (b.days !== undefined && Array.isArray(b.days)) await setSetting(env, 'days', b.days.map(d => clean(d, 20)).filter(Boolean).slice(0, 7));
+      if (b.days !== undefined && Array.isArray(b.days)) {
+        // Früher wurde bei 7 Tagen abgeschnitten (daher "nur bis 30. Dez"). Jetzt bis zu 21 Tage.
+        const labels = b.days.map(d => clean(d, 20)).filter(Boolean).slice(0, 21);
+        if (labels.length < 1) throw new HttpError(400, 'Mindestens ein Tag nötig');
+        await setSetting(env, 'days', labels);
+        if (Array.isArray(b.day_dates)) {
+          const iso = b.day_dates.map(x => clean(x, 10));
+          if (iso.length === labels.length && iso.every(x => /^\d{4}-\d{2}-\d{2}$/.test(x))) await setSetting(env, 'day_dates', iso);
+        }
+      }
       if (b.deadline !== undefined) await setSetting(env, 'deadline', clean(b.deadline, 40));
       return json({ ok: true, settings: await getSettings(env) });
     }
@@ -354,7 +518,7 @@ async function route(request, env) {
     if (path === '/api/admin/menu' && method === 'POST') {
       const b = await body(request);
       if (!b.menu || typeof b.menu !== 'object') throw new HttpError(400, 'Menü fehlt');
-      await setSetting(env, 'final_menu', b.menu);
+      await setSetting(env, 'final_menu', sanitizeMenu(b.menu));
       if (b.close) await setSetting(env, 'phase', 'closed');
       return json({ ok: true });
     }
@@ -415,11 +579,33 @@ async function route(request, env) {
       return json({ ok: true });
     }
 
+    // Komplette Sicherung aller Daten als JSON (für den Admin-Button "Daten sichern")
+    if (path === '/api/admin/export' && method === 'GET') {
+      await ensureSchema(env);
+      const q = async (sql) => (await env.DB.prepare(sql).all()).results;
+      return json({
+        exported_at: new Date().toISOString(),
+        participants: await q('SELECT * FROM participants'),
+        votes: await q('SELECT * FROM votes'),
+        comments: await q('SELECT * FROM comments'),
+        custom_dishes: await q('SELECT * FROM dishes WHERE is_custom = 1'),
+        settings: await q('SELECT * FROM settings'),
+        archive: await q('SELECT * FROM archive'),
+        proposals: await q('SELECT * FROM proposals'),
+        proposal_likes: await q('SELECT * FROM proposal_likes'),
+        proposal_comments: await q('SELECT * FROM proposal_comments'),
+      });
+    }
+
     if (path === '/api/admin/reset' && method === 'POST') {
       // Neue Runde (z. B. nächstes Jahr): Stimmen, Kommentare, Personen und eigene Ideen löschen.
       const b = await body(request);
       if (b.confirm !== 'RESET') throw new HttpError(400, 'Bestätigung fehlt');
+      await ensureSchema(env);
       await env.DB.batch([
+        env.DB.prepare('DELETE FROM proposal_likes'),
+        env.DB.prepare('DELETE FROM proposal_comments'),
+        env.DB.prepare('DELETE FROM proposals'),
         env.DB.prepare('DELETE FROM votes'),
         env.DB.prepare('DELETE FROM comments'),
         env.DB.prepare('DELETE FROM dishes WHERE is_custom = 1'),

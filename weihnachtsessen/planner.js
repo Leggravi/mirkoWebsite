@@ -84,7 +84,7 @@
       }
       info[d.id] = {
         id: d.id, name: d.name, category: d.category, emoji: d.emoji, tags, appeal, mean, total: s.total || 0, n: s.n || 0,
-        vetos: s.vetos || 0, loves: s.loves || 0, wish, wishTotal: wish.reduce((a, b) => a + b, 0), minShelf, custom: !!d.is_custom,
+        against: s.n ? (s.neg || 0) / N : 0, vetos: s.vetos || 0, loves: s.loves || 0, wish, wishTotal: wish.reduce((a, b) => a + b, 0), minShelf, custom: !!d.is_custom,
       };
     }
     const ids = Object.keys(info);
@@ -115,6 +115,8 @@
     const D = M.days.length;
     const P = { appeal: 0, wish: 0, variety: 0, occasion: 0, soup: 0, dessert: 0, spread: 0, shelf: 0 };
     const ap = (inf) => inf.appeal + (noise ? noise[inf.id] || 0 : 0);
+    // Unbeliebtes (Ø unter 0 oder viele Gegenstimmen) soll nur im Notfall in den Plan
+    const disliked = (inf) => (inf.mean < 0 ? 2.2 : 0) + 7 * Math.max(0, inf.against - 0.25) + (inf.vetos >= 2 ? 1 : 0);
     const I = (id) => (id ? M.info[id] : null);
     const mains = plan.main.map(I), soups = plan.soup.map(I), des = plan.dessert.map(I);
     const protCount = {};
@@ -125,7 +127,7 @@
       const day = M.days[i], m = mains[i], s = soups[i], de = des[i];
       if (m) {
         mainN++;
-        const a = ap(m); mainAppeals.push(a);
+        const a = ap(m); mainAppeals.push(a); P.appeal -= disliked(m);
         P.appeal += day.importance * a * 3;
         if (m.mean < -0.3) P.appeal -= 2;
         P.wish += wishTerm(m, i);
@@ -146,7 +148,7 @@
 
       if (s) {
         soupN++;
-        P.appeal += ap(s) * 1.2 + (s.mean > -0.3 ? 0.35 : 0);
+        P.appeal += ap(s) * 1.2 + (s.mean >= 0 ? 0.35 : 0) - disliked(s);
         P.wish += 0.8 * wishTerm(s, i);
         if (m) {
           const wsum = s.tags.weight + m.tags.weight;
@@ -163,7 +165,7 @@
       }
 
       if (de) {
-        P.appeal += ap(de) * 1.8;
+        P.appeal += ap(de) * 1.8 - disliked(de);
         if (de.mean < -0.3) P.appeal -= 1;
         P.wish += 0.8 * wishTerm(de, i);
         if (m) {
@@ -262,7 +264,7 @@
     // Startlösung: beste Hauptgerichte auf wichtigste Tage, Rest zufällig
     const mains = avail(M.poolMain).sort((a, b) => M.info[b].appeal + noise[b] - M.info[a].appeal - noise[a]);
     for (const i of dayOrder) if (!plan.main[i] && mains.length) { const id = mains.shift(); plan.main[i] = id; used.add(id); }
-    const soups = avail(M.poolSoup).sort((a, b) => M.info[b].appeal + noise[b] - M.info[a].appeal - noise[a]);
+    const soups = avail(M.poolSoup).filter((id) => M.info[id].mean >= 0).sort((a, b) => M.info[b].appeal + noise[b] - M.info[a].appeal - noise[a]);
     const heavy = [...Array(D).keys()].sort((a, b) => (M.info[plan.main[b]]?.tags.weight || 0) - (M.info[plan.main[a]]?.tags.weight || 0) || rng() - 0.5);
     for (const i of heavy) { if (plan.soup[i] || !soups.length || (i > 0 && plan.soup[i - 1])) continue; const id = soups.shift(); plan.soup[i] = id; used.add(id); }
     const des = avail(M.poolDessert).sort((a, b) => M.info[b].appeal + noise[b] - M.info[a].appeal - noise[a]);
@@ -320,6 +322,7 @@
     if (e.kind === 'salat' && w >= 4) sc += 0.4;
     if (['beilage', 'snack'].includes(e.kind) && (main.tags.interactive || day.occasion === 'silvester')) sc += 0.4;
     if (e.kind === 'drink') sc -= 2;
+    if (e.kind === 'vorspeise' && w >= 4) sc += 0.4;
     return sc;
   }
 
@@ -336,7 +339,7 @@
       const main = M.info[plan.main[i]], soup = M.info[plan.soup[i]], des = M.info[plan.dessert[i]];
       let best = null, bs = 1.2;
       for (const e of PD.EXTRAS) {
-        if (e.kind === 'drink') continue;
+        if (e.kind === 'drink' || e.kind === 'vorspeise') continue;
         let sc = fitExtra(e, main, soup, des, M.days[i]);
         sc -= 1.5 * (usedX.get(e.id) || 0);
         const prev = out[i - 1] && M.extras[out[i - 1]];
@@ -344,6 +347,30 @@
         if (sc > bs) { bs = sc; best = e.id; }
       }
       if (best) { out[i] = best; usedX.set(best, (usedX.get(best) || 0) + 1); n++; }
+    }
+    return out;
+  }
+
+  // Vorspeisen-Alternativen für Tage ohne Suppe (nur wo es passt)
+  function assignStarters(plan, M, current, lockedSlots, onlyDays) {
+    const D = M.days.length, out = current.map((x) => (x && M.extras[x] && M.extras[x].kind === 'vorspeise' ? x : null));
+    const used = new Map(); out.forEach((x) => x && used.set(x, 1));
+    const cap = Math.ceil(D * 0.75);
+    let have = plan.soup.filter(Boolean).length + out.filter(Boolean).length;
+    const order = [...Array(D).keys()].sort((a, b) => (M.info[plan.main[b]]?.tags.weight || 0) - (M.info[plan.main[a]]?.tags.weight || 0));
+    for (const i of order) {
+      if (onlyDays && !onlyDays.includes(i)) continue;
+      if (plan.soup[i] || out[i] || (lockedSlots[i] || []).includes('suppen') || have >= cap) continue;
+      const main = M.info[plan.main[i]], des = M.info[plan.dessert[i]];
+      if (!main || main.tags.interactive || main.category === 'suppen') continue;
+      let best = null, bs = 0.9;
+      for (const e of PD.EXTRAS) {
+        if (e.kind !== 'vorspeise') continue;
+        let sc = fitExtra(e, main, null, des, M.days[i]) - 1.5 * (used.get(e.id) || 0);
+        if (out[i - 1] && out[i - 1] === e.id) sc -= 1; if (plan.soup[i - 1] || out[i - 1]) sc -= 0.8; if (plan.soup[i + 1] || out[i + 1]) sc -= 0.8;
+        if (sc > bs) { bs = sc; best = e.id; }
+      }
+      if (best) { out[i] = best; used.set(best, (used.get(best) || 0) + 1); have++; }
     }
     return out;
   }
@@ -362,10 +389,10 @@
   }
 
   // ---------- Menü bauen und erklären ----------
-  function toMenu(plan, M, salads, extras, locks, persons) {
+  function toMenu(plan, M, salads, extras, locks, persons, starters) {
     return {
       days: M.days.map((day, i) => ({
-        day: day.label, date: day.date, mittag: plan.main[i], suppen: plan.soup[i], nachtisch: plan.dessert[i], salat: salads[i],
+        day: day.label, date: day.date, mittag: plan.main[i], suppen: plan.soup[i] || (starters && starters[i]) || null, nachtisch: plan.dessert[i], salat: salads[i],
         locks: locks[i] || [], reasons: [],
       })),
       extras, persons: persons || 6, notes: [], quality: {},
@@ -405,6 +432,8 @@
         if (m.tags.effort >= 4) r.push(m.tags.makeAheadDays ? `Aufwendig, aber ${m.tags.makeAheadDays} Tag${m.tags.makeAheadDays > 1 ? 'e' : ''} vorher gut vorzubereiten.` : 'Aufwendig: plant genug Zeit ein.');
         if (day.age >= 2) r.push(m.minShelf >= day.age ? `Läden sind zu (letzter Einkauf ${day.age} Tage vorher): Zutaten halten bis dahin.` : `Läden sind zu: frische Zutaten halten nur ${m.minShelf} Tag${m.minShelf > 1 ? 'e' : ''}, bitte einplanen oder einfrieren.`);
       }
+      const xst = dayRec.suppen && M.extras[dayRec.suppen];
+      if (xst) r.push(`${xst.name} als Vorspeise: ${xst.why || 'passt zum Hauptgang'}`.replace(/\.?$/, '.'));
       if (s && m) {
         if (s.tags.weight + m.tags.weight <= 6 && m.tags.weight >= 4) r.push(`${s.name} ist eine leichte Vorspeise vor dem schweren Hauptgang.`);
         else if (s.tags.style === 'fingerfood') r.push(`${s.name} als Fingerfood zum Start.`);
@@ -434,7 +463,7 @@
     // Hinweise für den ganzen Plan
     const notes = [];
     const soupDays = menu.days.filter((d) => d.suppen).length;
-    if (soupDays < D) notes.push(`${soupDays} von ${D} Tagen haben eine Vorspeise. Es gibt nur ${M.poolSoup.length} Suppen und Vorspeisen zur Auswahl, sie sind auf Tage mit schweren Hauptgerichten verteilt.`);
+    if (soupDays < D) notes.push(`${soupDays} von ${D} Tagen haben eine Vorspeise. Es gibt nur ${M.poolSoup.length} Suppen zur Auswahl. Unbeliebte Suppen bleiben draußen, passende Vorspeisen füllen Lücken, schwere Hauptgerichte bekommen zuerst eine.`);
     notes.push(`${ev.meatless} von ${ev.mainN} Hauptgerichten sind fleischfrei, keine zwei gleichen Fleischsorten hintereinander, wo es sich vermeiden ließ.`);
     const unmet = wishers.filter(([inf, i]) => inf.wishTotal >= 2 && inf.wish[i] === 0 && inf.id && menu.days[i].mittag === inf.id);
     if (unmet.length) notes.push('Wunschtag nicht erfüllt: ' + unmet.map(([inf]) => `${inf.name} (gewünscht: ${M.days[inf.wish.indexOf(Math.max(...inf.wish))].label})`).join(', ') + '.');
@@ -469,7 +498,9 @@
     const existingSalad = M.days.map((_, i) => opts.base?.days?.[i]?.salat || null);
     const salads = assignSalads(best.plan, M, existingSalad, lockSlots);
     const extras = pickExtras(best.plan, M);
-    const menu = toMenu(best.plan, M, salads, extras, lockSlots, opts.persons);
+    const baseSt = M.days.map((_, i) => (lockSlots[i].includes('suppen') ? opts.base?.days?.[i]?.suppen : null));
+    const starters = assignStarters(best.plan, M, baseSt, lockSlots, null);
+    const menu = toMenu(best.plan, M, salads, extras, lockSlots, opts.persons, starters);
     return finalize(menu, M);
   }
 
@@ -486,7 +517,7 @@
   }
 
   function slotFor(id, M) {
-    if (M.extras[id]) return 'salat';
+    if (M.extras[id]) return M.extras[id].kind === 'vorspeise' ? 'suppen' : 'salat';
     const inf = M.info[id]; if (!inf) return null;
     return inf.category === 'mittag' ? 'mittag' : inf.category === 'suppen' ? 'suppen' : 'nachtisch';
   }
@@ -547,7 +578,7 @@
           let cur = base(), bestMove = null;
           const old = plan[kind][i];
           const used = usedAll();
-          const candidates = pool.filter((id) => !used.has(id) && M.info[id].mean > -0.3);
+          const candidates = pool.filter((id) => !used.has(id) && M.info[id].mean >= 0);
           if (kind === 'soup') candidates.push(null);
           for (const id of candidates) {
             if (id === old) continue;
@@ -572,7 +603,13 @@
         }
       }
     }
-    out.days.forEach((d, i) => { d.suppen = plan.soup[i]; d.nachtisch = plan.dessert[i]; });
+    const xs = menu.days.map((d) => (d.suppen && M.extras[d.suppen] ? d.suppen : null));
+    out.days.forEach((d, i) => { d.suppen = plan.soup[i] || (xs[i] && (lockedOf(i, 'suppen') || !dayIdxs.includes(i)) ? xs[i] : null); d.nachtisch = plan.dessert[i]; });
+    {
+      const keep = out.days.map((d) => (d.suppen && M.extras[d.suppen] ? d.suppen : null));
+      const st = assignStarters(plan, M, keep, out.days.map((d) => d.locks || []), dayIdxs);
+      out.days.forEach((d, i) => { if (!plan.soup[i] && st[i]) d.suppen = st[i]; });
+    }
     const lockSlots = out.days.map((d) => d.locks || []);
     const sal = assignSalads(plan, M, out.days.map((d) => d.salat), lockSlots);
     out.days.forEach((d, i) => { if (!lockedOf(i, 'salat') && dayIdxs.includes(i)) d.salat = sal[i]; });
@@ -586,6 +623,107 @@
     return out;
   }
 
-  const Planner = { buildModel, generate, generateVariants, evaluate: (menu, M) => evaluate(menuToPlan(menu, M), M, null), finalize, place, adapt, toggleLock, unplaced, slotFor, normalizeDays, SLOTS, dishName };
+
+  // ---------- Alternativen mit Begründung ----------
+  const PART_TEXT = {
+    appeal: ['ist bei der Runde beliebter', 'ist bei der Runde weniger beliebt'],
+    wish: ['passt zu den Wunschtagen', 'passt weniger zu den Wunschtagen'],
+    variety: ['bringt mehr Abwechslung (Fleischsorte, Beilage, Aufwand)', 'wiederholt Fleischsorte oder Beilage in der Nähe'],
+    occasion: ['passt besser zum Anlass dieses Tages', 'passt weniger zum Anlass dieses Tages'],
+    soup: ['harmoniert besser mit Suppe und Hauptgang', 'Suppe und Hauptgang passen schlechter zusammen'],
+    dessert: ['der Nachtisch passt besser dazu', 'der Nachtisch passt schlechter dazu'],
+    spread: ['verteilt die guten Gerichte besser über den Zeitraum', 'ballt die guten Gerichte zusammen'],
+    shelf: ['Zutaten halten bis zum Einkauf', 'Zutaten halten bis dahin nicht (Läden zu)'],
+  };
+
+  function describeDelta(p1, p2) {
+    const pros = [], cons = [];
+    for (const k of Object.keys(PART_TEXT)) {
+      const d = p2[k] - p1[k];
+      if (d >= 0.15) pros.push(PART_TEXT[k][0]); else if (d <= -0.15) cons.push(PART_TEXT[k][1]);
+    }
+    return { pros, cons };
+  }
+
+  function candidatesFor(slot, M, excluded) {
+    const ex = new Set(excluded || []);
+    if (slot === 'mittag') return M.poolMain.filter((id) => !ex.has(id));
+    if (slot === 'suppen') return [...M.poolSoup.filter((id) => !ex.has(id)), ...PD.EXTRAS.filter((e) => e.kind === 'vorspeise').map((e) => e.id)];
+    if (slot === 'nachtisch') return M.poolDessert.filter((id) => !ex.has(id));
+    return PD.EXTRAS.filter((e) => e.kind !== 'drink' && e.kind !== 'vorspeise').map((e) => e.id);
+  }
+
+  function alternatives(menu, M, slot, dayIdx, opts) {
+    opts = opts || {};
+    const base = evaluate(menuToPlan(menu, M), M, null);
+    const cur = menu.days[dayIdx][slot] || null;
+    const out = [];
+    for (const id of candidatesFor(slot, M, opts.excluded)) {
+      if (id === cur) continue;
+      const day = M.days[dayIdx];
+      const inf = M.info[id], ext = M.extras[id];
+      const name = inf ? inf.name : ext.name;
+      let delta = 0, pros = [], cons = [], extraNote = '';
+      const pos = findPos(menu, id);
+      if (inf) {
+        const r = place(menu, M, slot, dayIdx, id);
+        if (r.error) continue;
+        const ev = evaluate(menuToPlan(r.menu, M), M, null);
+        delta = ev.total - base.total;
+        ({ pros, cons } = describeDelta(base.parts, ev.parts));
+        if (pos) extraNote = cur && M.info[cur] ? `${M.info[cur].name} rutscht dafür auf ${M.days[pos.day].label}.` : `${M.days[pos.day].label} bleibt dafür leer.`;
+        else if (cur) extraNote = `${dishName(M, cur)} ist dann nicht mehr im Plan.`;
+        if (inf.n) pros.unshift(`Gruppe: ${inf.total > 0 ? '+' : ''}${inf.total} Punkte, ${inf.vetos ? inf.vetos + '× Bloß nicht' : 'kein Veto'}`);
+        if (inf.wish[dayIdx] > 0) pros.push(`${inf.wish[dayIdx]}× für ${day.label} gewünscht`);
+      } else {
+        const main = M.info[menu.days[dayIdx].mittag], soup = M.info[menu.days[dayIdx].suppen], des = M.info[menu.days[dayIdx].nachtisch];
+        const f = fitExtra(ext, main, soup, des, day), fc = cur ? fitExtra(M.extras[cur] || ext, main, soup, des, day) : 0;
+        if (f <= -50) continue;
+        delta = (f - (cur ? fc : 0.5)) * 0.6;
+        if (ext.why) pros.push(ext.why.replace(/\.$/, ''));
+        const used = menu.days.findIndex((d, j) => j !== dayIdx && (d.salat === id || d.suppen === id));
+        if (used >= 0) { cons.push(`kommt schon am ${M.days[used].label} vor`); delta -= 0.6; }
+        if (ext.vegetarian) pros.push('vegetarisch');
+      }
+      out.push({ id, name, emoji: inf ? inf.emoji : ext.emoji, delta: Math.round(delta * 10) / 10, pros: pros.slice(0, 4), cons: cons.slice(0, 3), note: extraNote, extra: !inf });
+    }
+    out.sort((a, b) => b.delta - a.delta);
+    return out.slice(0, opts.n || 5);
+  }
+
+  // ---------- Offene Punkte: was ist (noch) nicht berücksichtigt? ----------
+  function issues(menu, M) {
+    const list = [];
+    const D = M.days.length;
+    const mains = menu.days.map((d) => M.info[d.mittag] || null);
+    menu.days.forEach((d, i) => {
+      const L = M.days[i].label;
+      for (const [slot, nm] of [['mittag', 'Hauptgericht'], ['suppen', 'Suppe'], ['nachtisch', 'Nachtisch']]) {
+        const inf = M.info[d[slot]]; if (!inf) continue;
+        if (inf.mean < 0 || inf.against > 0.4) list.push({ level: 'warn', day: i, slot, text: `${L}: ${nm} „${inf.name}“ ist unbeliebt (Ø ${Math.round(inf.mean * 10) / 10}, ${Math.round(inf.against * M.N)} von ${M.N} dagegen).` });
+        if (inf.wishTotal && inf.wish[i] === 0) { const bi = inf.wish.indexOf(Math.max(...inf.wish)); list.push({ level: 'info', day: i, slot, text: `${L}: „${inf.name}“ wurde für ${M.days[bi].label} gewünscht (${inf.wish[bi]}×), steht aber hier.` }); }
+      }
+      const m = mains[i], n = mains[i + 1];
+      if (m && n) {
+        if (m.tags.protein === n.tags.protein && !['vegi', 'ei', 'keins'].includes(m.tags.protein)) list.push({ level: 'warn', day: i, slot: 'mittag', text: `${L} und ${M.days[i + 1].label}: zweimal ${PROTEIN_NAME[m.tags.protein] || m.tags.protein} hintereinander.` });
+        if (m.tags.weight + n.tags.weight >= 9) list.push({ level: 'info', day: i, slot: 'mittag', text: `${L} und ${M.days[i + 1].label}: zwei sehr schwere Tage hintereinander.` });
+        if (m.tags.starch === n.tags.starch && m.tags.starch !== 'keine') list.push({ level: 'info', day: i, slot: 'mittag', text: `${L} und ${M.days[i + 1].label}: gleiche Beilage (${m.tags.starch}).` });
+      }
+      const s = M.info[d.suppen];
+      if (s && m && s.tags.weight + m.tags.weight > 7) list.push({ level: 'info', day: i, slot: 'suppen', text: `${L}: ${s.name} plus ${m.name} wird sehr üppig.` });
+      if (m && M.days[i].age - m.minShelf > 0) list.push({ level: 'warn', day: i, slot: 'mittag', text: `${L}: frische Zutaten für ${m.name} halten nach dem letzten Einkauf nur ${m.minShelf} Tag(e), die Läden sind ${M.days[i].age} Tage zu.` });
+      if (!d.suppen && m && m.tags.weight >= 4) list.push({ level: 'info', day: i, slot: 'suppen', text: `${L}: schweres Hauptgericht ohne Vorspeise.` });
+      if (!d.mittag) list.push({ level: 'warn', day: i, slot: 'mittag', text: `${L}: kein Hauptgericht gewählt.` });
+    });
+    for (const u of unplaced(menu, M)) {
+      if (u.wishTotal >= 2 && u.category !== 'nachtisch') list.push({ level: 'info', slot: u.category, text: `„${u.name}“ wurde ${u.wishTotal}× für einen Tag gewünscht, ist aber nicht im Plan.` });
+      else if (u.appeal >= 0.7 && u.category === 'mittag') list.push({ level: 'info', slot: u.category, text: `Beliebt, aber nicht im Plan: „${u.name}“ (${u.total > 0 ? '+' : ''}${u.total} Punkte).` });
+    }
+    const target = Math.max(1, Math.round(D * 0.3)); const ml = mains.filter((x) => x && !x.tags.meat).length;
+    if (ml < target) list.push({ level: 'info', text: `Nur ${ml} fleischfreie Tage (Ziel etwa ${target}).` });
+    return list;
+  }
+
+  const Planner = { alternatives, issues, buildModel, generate, generateVariants, evaluate: (menu, M) => evaluate(menuToPlan(menu, M), M, null), finalize, place, adapt, toggleLock, unplaced, slotFor, normalizeDays, SLOTS, dishName };
   if (isNode) module.exports = Planner; else window.Planner = Planner;
 })();

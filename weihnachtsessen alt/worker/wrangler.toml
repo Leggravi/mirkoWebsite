@@ -10,4 +10,4 @@ database_id = "a2621871-71c9-4b92-9074-3aea187656f1"
 
 [vars]
 # Nach dem GitHub-Pages-Deploy hier deine Seite eintragen, z. B. "https://deinname.github.io"
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://leggravi.github.io"

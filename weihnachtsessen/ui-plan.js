@@ -48,13 +48,14 @@ function dishOpts(slot, day, sel) {
   menu.days.forEach((d, i) => { for (const k of Planner.SLOTS) if (d[k]) placed[d[k]] = i; });
   let list;
   if (slot === 'salat') {
-    list = PlanData.EXTRAS.filter((e) => e.kind !== 'drink');
+    list = PlanData.EXTRAS.filter((e) => e.kind !== 'drink' && e.kind !== 'vorspeise');
     return `<option value="">(kein Salat)</option>` + list.map((e) => `<option value="${esc(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.emoji)} ${esc(e.name)}${placed[e.id] !== undefined && e.id !== sel ? ' (am ' + esc(menu.days[placed[e.id]].day) + ')' : ''}</option>`).join('');
   }
   const cat = slot === 'mittag' ? 'mittag' : slot === 'suppen' ? 'suppen' : 'nachtisch';
   list = S.dishes.filter((d) => d.category === cat || (slot === 'mittag' && PlanData.tagsFor(d).asMain && d.category === 'suppen'));
   list = [...new Map(list.map((d) => [d.id, d])).values()].sort((a, b) => (M.info[b.id]?.total ?? 0) - (M.info[a.id]?.total ?? 0));
-  return `<option value="">(nichts)</option>` + list.map((d) => {
+  const vs = slot === 'suppen' ? `<optgroup label="Vorspeisen statt Suppe">${PlanData.EXTRAS.filter((e) => e.kind === 'vorspeise').map((e) => `<option value="${esc(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.emoji)} ${esc(e.name)}${placed[e.id] !== undefined && e.id !== sel ? ' (am ' + esc(menu.days[placed[e.id]].day) + ')' : ''}</option>`).join('')}</optgroup>` : '';
+  return `<option value="">(nichts)</option>` + vs + list.map((d) => {
     const t = M.info[d.id]?.total ?? 0;
     const at = placed[d.id] !== undefined && d.id !== sel ? ` – am ${menu.days[placed[d.id]].day}` : '';
     return `<option value="${esc(d.id)}" ${d.id === sel ? 'selected' : ''}>${esc(d.emoji)} ${esc(d.name)} (${t > 0 ? '+' : ''}${t})${esc(at)}</option>`;
@@ -67,12 +68,30 @@ function qualityHTML(q) {
   return `<div class="quality"><div class="qscore"><b>${q.score}</b><span>von 100</span></div><div class="qbars">${bar('Beliebtheit', q.appeal)}${bar('Abwechslung', q.variety)}${q.wish ? bar('Wunschtage', q.wish) : ''}</div></div>`;
 }
 
+function altHTML(i, slot) {
+  const E = S.ed; const cur = E.menu.days[i][slot];
+  const list = Planner.alternatives(E.menu, E.M, slot, i, { n: 5, excluded: E.excluded });
+  if (!list.length) return '<div class="alts"><p class="muted small">Keine Alternativen gefunden.</p></div>';
+  return `<div class="alts"><p class="small muted">Aktuell: ${cur ? esc(de(cur)) + ' ' + esc(dn(cur)) : 'nichts'}. Die Zahl zeigt, wie viel besser oder schlechter der Gesamtplan damit wird.</p>${list.map((a) => `<div class="alt">
+    <div class="ah"><b>${esc(a.emoji)} ${esc(a.name)}</b> <span class="chip ${a.delta >= 0 ? 'pine' : 'berry'}">${a.delta > 0 ? '+' : ''}${a.delta}</span><button class="btn small" data-act="ed-take" data-i="${i}" data-k="${slot}" data-id="${esc(a.id)}">Nehmen</button></div>
+    ${a.pros.length ? `<ul class="pro">${a.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${a.cons.length ? `<ul class="con">${a.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${a.note ? `<p class="small muted">${esc(a.note)}</p>` : ''}</div>`).join('')}</div>`;
+}
+
+function issuesHTML() {
+  const list = Planner.issues(S.ed.menu, S.ed.M);
+  if (!list.length) return '<div class="notes"><h4>Offene Punkte</h4><p class="small">Nichts Auffälliges. Alle Wünsche, Abwechslung und Einkaufszeiten sind berücksichtigt.</p></div>';
+  return `<details class="notes" open><summary><h4 style="display:inline">Noch nicht berücksichtigt (${list.length})</h4></summary><ul>${list.map((x) => `<li class="${x.level}">${esc(x.text)}</li>`).join('')}</ul></details>`;
+}
+
 function slotRow(label, slot, i, d) {
   const lk = (d.locks || []).includes(slot);
   const id = d[slot];
   return `<div class="edslot"><label>${label}</label><div class="edsel">
     <select data-act="ed-slot" data-i="${i}" data-k="${slot}" aria-label="${esc(label)} am ${esc(d.day)}">${dishOpts(slot, i, id)}</select>
-    <button class="lockb ${lk ? 'on' : ''}" data-act="ed-lock" data-i="${i}" data-k="${slot}" aria-pressed="${lk}" title="${lk ? 'Fest: bleibt beim Würfeln' : 'Frei: darf sich ändern'}">${lk ? '🔒' : '🔓'}</button></div></div>`;
+    <button class="lockb ${lk ? 'on' : ''}" data-act="ed-lock" data-i="${i}" data-k="${slot}" aria-pressed="${lk}" title="${lk ? 'Fest: bleibt beim Würfeln' : 'Frei: darf sich ändern'}">${lk ? '🔒' : '🔓'}</button></div>
+    <button class="altb noprint" data-act="ed-alt" data-i="${i}" data-k="${slot}" aria-expanded="${S.ed.alt && S.ed.alt.i === i && S.ed.alt.k === slot}">Alternativen</button>
+    ${S.ed.alt && S.ed.alt.i === i && S.ed.alt.k === slot ? altHTML(i, slot) : ''}</div>`;
 }
 
 function editorHTML() {
@@ -98,6 +117,7 @@ function editorHTML() {
     ${qualityHTML(menu.quality)}
     ${E.variants ? `<div class="variants">${E.variants.map((v, k) => `<div class="variant"><div class="vh"><b>Variante ${k + 1}</b> <span class="chip gold">${v.quality.score}/100</span> <button class="btn small" data-act="ed-takevar" data-i="${k}">Übernehmen</button></div>
       ${v.days.map((d) => `<div class="vr"><span>${esc(d.day)}</span><span>${esc(de(d.mittag))} ${esc(dn(d.mittag))}</span></div>`).join('')}</div>`).join('')}</div>` : ''}
+    ${issuesHTML()}
     ${menu.notes?.length ? `<div class="notes"><h4>Was der Plan beachtet</h4><ul>${menu.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
     <div class="eddays">${menu.days.map((d, i) => {
       const day = M.days[i]; const occ = OCC_LABEL[day.occasion];
@@ -242,7 +262,9 @@ document.addEventListener('click', async (e) => {
   if (!a.startsWith('ed-') && !a.startsWith('prop-') && !a.startsWith('adm-')) return;
   const E = S.ed;
   switch (a) {
-    case 'ed-roll': edRoll(); return renderView();
+    case 'ed-alt': { const i = Number(el.dataset.i), k = el.dataset.k; E.alt = E.alt && E.alt.i === i && E.alt.k === k ? null : { i, k }; return renderView(); }
+    case 'ed-take': { E.alt = null; edSetSlot(el.dataset.k, Number(el.dataset.i), id); return renderView(); }
+    case 'ed-roll': E.alt = null; edRoll(); return renderView();
     case 'ed-variants': E.variants = Planner.generateVariants({ ...E.ctx, model: E.M }, 4, Date.now() % 100000, { base: E.menu, excluded: E.excluded, persons: S.settings.persons }); E.msgs = []; return renderView();
     case 'ed-takevar': edCommit(E.variants[Number(el.dataset.i)], ['Variante übernommen.']); return renderView();
     case 'ed-unlock': E.menu = { ...E.menu, days: E.menu.days.map((d) => ({ ...d, locks: [] })) }; E.msgs = ['Alle Sperren gelöst.']; return renderView();

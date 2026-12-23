@@ -97,7 +97,7 @@ function fmtAmt(amount, unit) {
 // menu = { days:[{day, suppen, mittag, nachtisch}], extras:[ids] }
 function menuDishIds(menu) {
   const ids = [];
-  for (const d of menu?.days || []) for (const k of ['suppen', 'mittag', 'nachtisch']) if (d[k]) ids.push(d[k]);
+  for (const d of menu?.days || []) for (const k of ['suppen', 'mittag', 'nachtisch', 'salat']) if (d[k]) ids.push(d[k]);
   for (const id of menu?.extras || []) ids.push(id);
   return [...new Set(ids)];
 }

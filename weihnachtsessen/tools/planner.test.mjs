@@ -74,6 +74,18 @@ if (un) {
   ok(new Set(allA).size === allA.length, 'adapt ohne Duplikate');
   ok(a.menu.days[2].mittag === un.id, 'adapt lässt Hauptgericht');
 }
+// Alternativen und offene Punkte
+const alts = Planner.alternatives(menu, M, 'mittag', 3);
+ok(alts.length >= 3 && alts.every((a) => a.name && Array.isArray(a.pros) && typeof a.delta === 'number'), 'Alternativen Hauptgericht');
+ok(alts[0].delta >= alts[alts.length - 1].delta, 'Alternativen sortiert');
+ok(Planner.alternatives(menu, M, 'salat', 1).length >= 2, 'Alternativen Salat');
+ok(Planner.alternatives(menu, M, 'suppen', 1).length >= 2, 'Alternativen Suppe');
+ok(Array.isArray(Planner.issues(menu, M)), 'Offene Punkte');
+// Unbeliebte Gerichte bleiben draußen
+const badStats = stats.map((x) => ({ ...x }));
+const mais = badStats.find((x) => x.id === 'maissuppe'); Object.assign(mais, { n: 6, total: -1, loves: 0, vetos: 1, neg: 4, pos: 2, days: {} });
+const mm = Planner.generate({ dishes, stats: badStats, days: labels, people: 6, year: 2026 }, { seed: 5 });
+ok(!mm.days.some((d) => d.suppen === 'maissuppe'), 'Maissuppe (Ø<0, 4 von 6 dagegen) bleibt draußen');
 // Falsches Feld
 const bad = Planner.place(menu, M, 'nachtisch', 0, menu.days[1].mittag);
 ok(bad.error, 'Hauptgericht nicht in Nachtischfeld');
